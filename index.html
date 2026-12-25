@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Đời Sinh Viên — Giả lập Đại học & Thanh xuân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6efe2;
+  --bg-pattern: #ede2cf;
+  --paper: #fffdf8;
+  --paper-soft: #faf4e8;
+  --border: #dfd1b8;
+  --border-strong: #c8b493;
+  --ink: #35291f;
+  --ink-muted: #6e5c4d;
+  --accent: #d4623e;
+  --accent-hover: #be502e;
+  --sage: #3f7a5c;
+  --sage-soft: #e6f2eb;
+  --sky: #3d75a8;
+  --sky-soft: #e6f0f9;
+  --rose: #c9587a;
+  --rose-soft: #fbeaf0;
+  --amber: #c98617;
+  --amber-soft: #fcf3de;
+  --plum: #734d7a;
+  --plum-soft: #f2eaf4;
+  --danger: #c43f3f;
+  --danger-soft: #fdeaea;
+  --shadow-sm: 0 2px 8px rgba(53, 41, 31, 0.06);
+  --shadow-md: 0 8px 24px rgba(53, 41, 31, 0.10);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-pattern) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.hidden { display: none !important; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes floatBadge {
+  0% { opacity: 0; transform: translateY(8px); }
+  15% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(-20px); }
+  100% { opacity: 0; transform: translateY(-34px); }
+}
+
+/* Containers */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 0 #a34325;
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-sage {
+  background: var(--sage);
+  color: #fff;
+  box-shadow: 0 3px 0 #2d5942;
+}
+.btn-sage:hover:not(:disabled) { background: #35684d; }
+.btn-rose {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 3px 0 #9f3c5a;
+}
+.btn-plum {
+  background: var(--plum);
+  color: #fff;
+  box-shadow: 0 3px 0 #523458;
+}
+.btn-soft {
+  background: var(--paper-soft);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+}
+.btn-soft:hover:not(:disabled) {
+  background: #f0e6d2;
+  border-color: var(--border-strong);
+}
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.82rem;
+  border-radius: 9px;
+}
+.btn-lg {
+  padding: 13px 24px;
+  font-size: 1rem;
+  border-radius: 14px;
+}
+
+/* Title Screen */
+#screen-title {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.title-box {
+  max-width: 680px;
+  width: 100%;
+  background: var(--paper);
+  border: 2px solid var(--border-strong);
+  border-radius: 26px;
+  box-shadow: var(--shadow-md);
+  padding: 34px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: popIn 0.4s ease;
+}
+.title-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--sage), var(--amber), var(--accent), var(--rose));
+}
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid #eccf8c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.title-h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  margin: 4px 0 8px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.title-sub {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  max-width: 500px;
+  margin: 0 auto 22px;
+}
+.title-art {
+  width: 100%;
+  max-width: 440px;
+  height: 138px;
+  margin: 0 auto 20px;
+  display: block;
+}
+.title-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+.chip.rose { background: var(--rose-soft); color: var(--rose); border-color: #ecc0ce; }
+.chip.sage { background: var(--sage-soft); color: var(--sage); border-color: #bdd9c9; }
+.chip.sky { background: var(--sky-soft); color: var(--sky); border-color: #bcd3ea; }
+.chip.plum { background: var(--plum-soft); color: var(--plum); border-color: #d6c2da; }
+.chip.amber { background: var(--amber-soft); color: var(--amber); border-color: #ebd092; }
+
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.title-meta {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Character Creator */
+.creator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.creator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .creator-grid { grid-template-columns: 1fr; }
+}
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+}
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(212, 98, 62, 0.12); }
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.opt-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.opt-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 520px) {
+  .opt-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.opt-card {
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.opt-card:hover { border-color: var(--border-strong); background: #f2e8d6; }
+.opt-card.selected {
+  border-color: var(--accent);
+  background: #fff2ec;
+  box-shadow: 0 0 0 2px rgba(212, 98, 62, 0.18);
+}
+.opt-title { font-weight: 700; font-size: 0.87rem; color: var(--ink); }
+.opt-desc { font-size: 0.74rem; color: var(--ink-muted); line-height: 1.35; }
+.opt-bonus { font-size: 0.72rem; font-weight: 600; color: var(--sage); margin-top: 2px; }
+
+.preview-card {
+  background: linear-gradient(155deg, #fffdf8 0%, #f5ebd8 100%);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.avatar-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.avatar-sm {
+  width: 48px;
+  height: 48px;
+  font-size: 1.55rem;
+  border-width: 2px;
+}
+.swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatch {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.swatch.selected { border-color: var(--ink); transform: scale(1.12); }
+
+/* Game HUD */
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 253, 248, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--border);
+  box-shadow: 0 3px 12px rgba(53, 41, 31, 0.06);
+}
+.hud-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 16px;
+}
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hud-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hud-name {
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.hud-sub {
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+.hud-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.time-pill {
+  background: var(--sage-soft);
+  color: var(--sage);
+  border: 1px solid #b8d6c4;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.ap-pill {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid #ebd092;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: var(--bg-pattern);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage), var(--accent));
+  transition: width 0.35s ease;
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 9px;
+}
+@media (max-width: 720px) {
+  .stats-strip { grid-template-columns: repeat(3, 1fr); }
+}
+.stat-pill {
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+}
+.stat-pill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+.stat-bar {
+  height: 4px;
+  background: #e8dcc6;
+  border-radius: 99px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+/* Nav Tabs */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0;
+  overflow-x: auto;
+  padding-bottom: 3px;
+}
+.tab-btn {
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.tab-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.69rem;
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-weight: 800;
+}
+
+/* Main Daily Life Layout */
+.play-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+@media (max-width: 820px) {
+  .play-grid { grid-template-columns: 1fr; }
+}
+
+.scene-banner {
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.scene-banner.morning { background: linear-gradient(135deg, #4b8a6b 0%, #68a67d 100%); }
+.scene-banner.midterm { background: linear-gradient(135deg, #c97f26 0%, #d99b38 100%); }
+.scene-banner.deadline { background: linear-gradient(135deg, #8a4b5d 0%, #b56556 100%); }
+.scene-banner.exam { background: linear-gradient(135deg, #3c5d87 0%, #567aa6 100%); }
+.scene-title { font-size: 1.12rem; font-weight: 800; margin: 0 0 3px; }
+.scene-desc { font-size: 0.84rem; opacity: 0.94; margin: 0; }
+.scene-emoji { font-size: 2.5rem; flex-shrink: 0; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18)); }
+
+.action-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+@media (max-width: 520px) {
+  .action-list { grid-template-columns: 1fr; }
+}
+.action-btn {
+  text-align: left;
+  background: var(--paper-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.action-btn:hover:not(:disabled) {
+  background: #fff3e5;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.action-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.action-name { font-weight: 700; font-size: 0.89rem; color: var(--ink); }
+.action-ap {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.action-effect { font-size: 0.75rem; color: var(--ink-muted); }
+
+.next-turn-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.log-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.log-entry {
+  background: var(--paper-soft);
+  border-left: 3.5px solid var(--border-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 8px 11px;
+  font-size: 0.83rem;
+  animation: fadeUp 0.25s ease;
+}
+.log-entry.good { border-left-color: var(--sage); background: #f2f8f4; }
+.log-entry.love { border-left-color: var(--rose); background: #fdf3f6; }
+.log-entry.drama { border-left-color: var(--plum); background: #f8f3fa; }
+.log-entry.bad { border-left-color: var(--danger); background: #fdf1f1; }
+.log-entry.money { border-left-color: var(--amber); background: #fcf7ea; }
+.log-time { font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 2px; }
+
+/* NPC & Item Grids */
+.npc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.npc-card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.npc-card.bestie { border-color: var(--sage); background: #f8fcf9; }
+.npc-card.lover { border-color: var(--rose); background: #fff8fa; }
+.npc-card.rival { border-color: var(--plum); background: #fbf8fc; }
+.npc-top {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.npc-name { font-weight: 800; font-size: 0.96rem; }
+.npc-role { font-size: 0.76rem; color: var(--ink-muted); }
+.npc-bio { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.4; }
+.aff-bar {
+  height: 7px;
+  background: #eae0cf;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.aff-bar > span { display: block; height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+.npc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 11px;
+}
+.item-card {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.item-top { display: flex; align-items: center; gap: 9px; }
+.item-icon {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.item-name { font-weight: 800; font-size: 0.9rem; }
+.item-price { font-size: 0.78rem; font-weight: 700; color: var(--amber); }
+.item-desc { font-size: 0.77rem; color: var(--ink-muted); flex: 1; }
+
+.filter-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 26, 18, 0.56);
+  backdrop-filter: blur(3px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal-box {
+  background: var(--paper);
+  border: 2px solid var(--border-strong);
+  border-radius: 22px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  padding: 22px;
+  animation: popIn 0.22s ease;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.modal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+.modal-tag.life { background: var(--sky-soft); color: var(--sky); }
+.modal-tag.love { background: var(--rose-soft); color: var(--rose); }
+.modal-tag.drama { background: var(--plum-soft); color: var(--plum); }
+.modal-tag.study { background: var(--sage-soft); color: var(--sage); }
+.modal-tag.family { background: var(--amber-soft); color: var(--amber); }
+.modal-tag.bad { background: var(--danger-soft); color: var(--danger); }
+
+.modal-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+.modal-body {
+  font-size: 0.93rem;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice-btn {
+  text-align: left;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.choice-btn:hover:not(:disabled) {
+  background: #fff2e4;
+  border-color: var(--accent);
+  transform: translateX(2px);
+}
+.choice-main { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+.choice-req { font-size: 0.74rem; color: var(--plum); font-weight: 600; }
+.choice-hint { font-size: 0.74rem; color: var(--ink-muted); }
+
+/* Floating toast */
+#toast-container {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--ink);
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  animation: fadeUp 0.2s ease;
+}
+.toast.good { background: var(--sage); }
+.toast.bad { background: var(--danger); }
+.toast.love { background: var(--rose); }
+.toast.drama { background: var(--plum); }
+
+/* Ending Screen */
+.ending-card {
+  max-width: 680px;
+  margin: 24px auto;
+  background: var(--paper);
+  border: 2px solid var(--border-strong);
+  border-radius: 26px;
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+  text-align: center;
+  animation: popIn 0.35s ease;
+}
+.ending-icon { font-size: 3.4rem; margin-bottom: 6px; }
+.ending-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.9rem;
+  margin: 4px 0 8px;
+}
+.ending-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 18px 0;
+  text-align: left;
+}
+@media (max-width: 560px) {
+  .ending-summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.summary-box {
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.summary-label { font-size: 0.72rem; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; }
+.summary-val { font-size: 0.96rem; font-weight: 800; margin-top: 2px; }
+
+.small-note { font-size: 0.77rem; color: var(--ink-muted); }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+.ending-pill-list { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ==================== TITLE SCREEN ==================== -->
+<section id="screen-title">
+  <div class="title-box">
+    <div class="title-badge">🎓 Game Giả Lập Thanh Xuân Việt Nam</div>
+    <h1 class="title-h1">Đời Sinh Viên</h1>
+    <p class="title-sub">Tạo hồ sơ nhập học, sống qua 4 năm giảng đường, kết bạn thân, yêu đương, phản dame người xấu tính và tự viết nên cái kết cho riêng mình.</p>
+
+    <svg class="title-art" viewBox="0 0 440 138" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="428" height="126" rx="20" fill="#FAF2E4" stroke="#E2D3B8" stroke-width="2"/>
+      <!-- Sun -->
+      <circle cx="372" cy="40" r="19" fill="#F6C86E" opacity="0.9"/>
+      <!-- Clouds -->
+      <ellipse cx="92" cy="36" rx="26" ry="10" fill="#FFFFFF" opacity="0.85"/>
+      <ellipse cx="112" cy="31" rx="18" ry="10" fill="#FFFFFF" opacity="0.85"/>
+      <!-- Campus building -->
+      <rect x="130" y="54" width="180" height="62" rx="6" fill="#E8D8BE" stroke="#BFA581" stroke-width="2"/>
+      <polygon points="118,56 220,26 322,56" fill="#D4623E"/>
+      <rect x="196" y="78" width="48" height="38" rx="4" fill="#6E523E"/>
+      <rect x="148" y="68" width="28" height="22" rx="3" fill="#B8D4E8" stroke="#8BA9BE" stroke-width="1.5"/>
+      <rect x="264" y="68" width="28" height="22" rx="3" fill="#B8D4E8" stroke="#8BA9BE" stroke-width="1.5"/>
+      <!-- Clock -->
+      <circle cx="220" cy="46" r="8" fill="#FFFDF8" stroke="#8C5138" stroke-width="1.5"/>
+      <line x1="220" y1="46" x2="220" y2="41" stroke="#35291F" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="220" y1="46" x2="224" y2="47" stroke="#35291F" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Trees -->
+      <rect x="58" y="88" width="10" height="28" rx="3" fill="#8C6344"/>
+      <circle cx="63" cy="76" r="22" fill="#5E946C"/>
+      <circle cx="48" cy="83" r="14" fill="#4E835C"/>
+      <rect x="356" y="92" width="10" height="24" rx="3" fill="#8C6344"/>
+      <circle cx="361" cy="79" r="20" fill="#6DA478"/>
+      <!-- Ground -->
+      <rect x="6" y="114" width="428" height="18" rx="0" fill="#E3D2B5"/>
+      <!-- Cute character icons -->
+      <text x="160" y="113" font-size="22">🧑‍🎓</text>
+      <text x="248" y="113" font-size="21">🎒</text>
+    </svg>
+
+    <div class="title-features">
+      <span class="chip sage">📚 Chọn trường &amp; ngành</span>
+      <span class="chip amber">🏠 Gia cảnh &amp; nhà trọ</span>
+      <span class="chip rose">💖 Tình yêu học trò</span>
+      <span class="chip plum">⚔️ Đối đáp / phản dame</span>
+      <span class="chip sky">🛍️ 18+ Vật phẩm &amp; 8 NPC</span>
+      <span class="chip">🏆 12 Kết thúc khác nhau</span>
+    </div>
+
+    <div class="title-actions">
+      <button class="btn btn-primary btn-lg" onclick="showCreator()">🎒 Nhập học ngay</button>
+      <button class="btn btn-sage btn-lg hidden" id="btn-continue" onclick="continueGame()">▶️ Chơi tiếp bản lưu</button>
+      <button class="btn btn-soft btn-lg" onclick="openEndingsGallery()">🏆 Bộ sưu tập (<span id="gallery-count">0</span>/12)</button>
+    </div>
+
+    <div class="title-meta">
+      Tự động lưu trên trình duyệt • Không cần mạng sau khi tải • Chạy mượt trên laptop &amp; điện thoại
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CHARACTER CREATOR ==================== -->
+<section id="screen-creator" class="hidden">
+  <div class="wrap">
+    <div class="card" style="padding: 22px;">
+      <div class="creator-header">
+        <div>
+          <h2 style="margin:0; font-size:1.4rem;">📝 Hồ Sơ Tân Sinh Viên</h2>
+          <p class="small-note" style="margin:2px 0 0;">Thiết lập nhân vật của bạn trước khi xách vali bước vào giảng đường!</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-soft btn-sm" onclick="randomizeProfile()">🎲 Random ngầu</button>
+          <button class="btn btn-soft btn-sm" onclick="showScreen('screen-title')">← Quay lại</button>
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="preview-card">
+        <div class="avatar-circle" id="prev-avatar">👩‍🎓</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:800; font-size:1.12rem;" id="prev-name">Nguyễn Minh An (18 tuổi)</div>
+          <div class="small-note" id="prev-school">ĐH Bách Khoa • Công nghệ Thông tin</div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;" id="prev-tags"></div>
+        </div>
+      </div>
+
+      <div class="creator-grid">
+        <!-- Left column -->
+        <div>
+          <div class="field">
+            <label>Họ và tên nhân vật</label>
+            <input class="input" id="inp-name" type="text" maxlength="32" value="Nguyễn Minh An" oninput="updateCreatorPreview()" placeholder="Nhập tên của bạn..." />
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div class="field">
+              <label>Tuổi nhập học</label>
+              <select class="input" id="inp-age" onchange="updateCreatorPreview()">
+                <option value="18" selected>18 tuổi (Đúng tuổi)</option>
+                <option value="19">19 tuổi (Nghỉ 1 năm)</option>
+                <option value="20">20 tuổi (Học lại/chuyển ngành)</option>
+                <option value="21">21 tuổi (Từng đi làm)</option>
+                <option value="22">22 tuổi (Văn bằng 2)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Độ dài hành trình</label>
+              <select class="input" id="inp-duration" onchange="updateCreatorPreview()">
+                <option value="32" selected>Đầy đủ (4 năm • 32 chặng)</option>
+                <option value="16">Nhanh gọn (2 năm • 16 chặng)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Giới tính &amp; biểu tượng</label>
+            <div class="opt-grid cols-3" id="gender-opts"></div>
+          </div>
+
+          <div class="field">
+            <label>Màu chủ đạo thẻ sinh viên</label>
+            <div class="swatch-row" id="color-swatches"></div>
+          </div>
+
+          <div class="field">
+            <label>Trường Đại học</label>
+            <div class="opt-grid cols-2" id="school-opts"></div>
+            <input class="input hidden" id="inp-custom-school" style="margin-top:8px;" placeholder="Gõ tên trường bạn muốn (vd: ĐH Sân khấu Điện ảnh)..." oninput="updateCreatorPreview()" />
+          </div>
+
+          <div class="field">
+            <label>Ngành học</label>
+            <select class="input" id="inp-major" onchange="onMajorChange()"></select>
+            <input class="input hidden" id="inp-custom-major" style="margin-top:8px;" placeholder="Gõ ngành học riêng..." oninput="updateCreatorPreview()" />
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+          <div class="field">
+            <label>Gia cảnh gia đình</label>
+            <div class="opt-grid cols-2" id="family-opts"></div>
+          </div>
+
+          <div class="field">
+            <label>Nơi ở khi đi học</label>
+            <div class="opt-grid cols-3" id="housing-opts"></div>
+          </div>
+
+          <div class="field">
+            <label>Tính cách cốt lõi (Trait)</label>
+            <div class="opt-grid cols-2" id="trait-opts"></div>
+          </div>
+
+          <div class="field">
+            <label>Bạn thân khởi đầu</label>
+            <div class="opt-grid cols-2" id="bestie-opts"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="row-between">
+        <div class="small-note">Mẹo: Gia cảnh &amp; trường sẽ mở khóa sự kiện, công việc làm thêm và cái kết riêng!</div>
+        <button class="btn btn-primary btn-lg" onclick="startNewGame()">🚀 Bắt đầu Năm Nhất</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GAME SCREEN ==================== -->
+<section id="screen-game" class="hidden">
+  <!-- Sticky HUD -->
+  <header class="hud">
+    <div class="hud-inner">
+      <div class="hud-top">
+        <div class="hud-profile">
+          <div class="avatar-circle avatar-sm" id="hud-avatar">👩‍🎓</div>
+          <div>
+            <div class="hud-name" id="hud-name">Minh An</div>
+            <div class="hud-sub" id="hud-school">ĐH Bách Khoa • CNTT</div>
+          </div>
+        </div>
+        <div class="hud-time">
+          <span class="time-pill" id="hud-time">Năm 1 • HK1 • Đầu kỳ</span>
+          <span class="ap-pill" id="hud-ap">⚡ 3/3 AP</span>
+          <button class="btn btn-soft btn-sm" id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh">🔊</button>
+          <button class="btn btn-soft btn-sm" onclick="openMenuModal()" title="Menu">☰</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="hud-progress" style="width: 3%;"></div></div>
+      <div class="stats-strip" id="hud-stats"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Nav Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="today" onclick="switchTab('today')">🏠 Hôm nay</button>
+      <button class="tab-btn" data-tab="npcs" onclick="switchTab('npcs')">👥 Mọi người <span class="tab-badge" id="badge-npcs">8</span></button>
+      <button class="tab-btn" data-tab="bag" onclick="switchTab('bag')">🎒 Túi đồ <span class="tab-badge" id="badge-bag">0</span></button>
+      <button class="tab-btn" data-tab="shop" onclick="switchTab('shop')">🛒 Cửa hàng</button>
+      <button class="tab-btn" data-tab="journal" onclick="switchTab('journal')">📖 Nhật ký</button>
+    </nav>
+
+    <!-- Tab: Today -->
+    <div id="tab-today">
+      <div class="play-grid">
+        <div class="card">
+          <div class="scene-banner morning" id="scene-banner">
+            <div>
+              <h2 class="scene-title" id="scene-title">Buổi sáng đầu học kỳ</h2>
+              <p class="scene-desc" id="scene-desc">Còn 3 điểm hành động để sắp xếp thời gian cho chặng này.</p>
+            </div>
+            <div class="scene-emoji" id="scene-emoji">🌤️</div>
+          </div>
+
+          <div style="font-weight:800; font-size:0.86rem; color:var(--ink-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.35px;">
+            Hoạt động thường ngày (Daily Life)
+          </div>
+          <div class="action-list" id="action-list"></div>
+
+          <div class="next-turn-bar">
+            <div class="small-note" id="turn-hint">Dùng hết AP rồi sang chặng mới để kích hoạt sự kiện!</div>
+            <button class="btn btn-primary" id="btn-next-turn" onclick="advanceTurn()">⏭️ Sang chặng tiếp theo</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div style="font-weight:800; font-size:0.95rem;">🗒️ Diễn biến gần đây</div>
+            <span class="chip sage" id="status-chip">Bình thường</span>
+          </div>
+          <div class="log-feed" id="log-feed"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: NPCs -->
+    <div id="tab-npcs" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row-between">
+          <div>
+            <h3 style="margin:0;">👥 Mạng lưới quan hệ</h3>
+            <p class="small-note" style="margin:2px 0 0;">Trò chuyện, đi chơi, tặng đúng món quà yêu thích để mở khóa Bạn thân, Tình yêu học trò hoặc Đối chất dằn mặt kẻ xấu tính!</p>
+          </div>
+          <span class="chip" id="npc-summary-chip">Bạn thân: 1 • Người yêu: Chưa có</span>
+        </div>
+      </div>
+      <div class="npc-grid" id="npc-grid"></div>
+    </div>
+
+    <!-- Tab: Bag -->
+    <div id="tab-bag" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <h3 style="margin:0;">🎒 Balo &amp; Đồ đạc</h3>
+        <p class="small-note" style="margin:2px 0 0;">Đồ tiêu hao dùng ngay không tốn AP. Trang bị bền vững tự cộng buff mỗi đầu chặng!</p>
+      </div>
+      <div id="bag-content"></div>
+    </div>
+
+    <!-- Tab: Shop -->
+    <div id="tab-shop" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row-between">
+          <div>
+            <h3 style="margin:0;">🛒 Cửa hàng Sinh viên</h3>
+            <p class="small-note" style="margin:2px 0 0;">Ví hiện tại: <strong id="shop-money" style="color:var(--amber);">0đ</strong></p>
+          </div>
+          <div class="filter-row" style="margin:0;" id="shop-filters"></div>
+        </div>
+      </div>
+      <div class="item-grid" id="shop-grid"></div>
+    </div>
+
+    <!-- Tab: Journal -->
+    <div id="tab-journal" class="hidden">
+      <div class="play-grid">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">📊 Chỉ số &amp; Hồ sơ hiện tại</h3>
+          <div id="journal-profile"></div>
+          <div class="divider"></div>
+          <h4 style="margin:0 0 8px;">🏅 Thành tựu &amp; Dấu ấn đã mở</h4>
+          <div id="journal-flags" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+        </div>
+        <div class="card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <h3 style="margin:0;">📖 Toàn bộ Nhật ký</h3>
+            <button class="btn btn-soft btn-sm" onclick="downloadJournal()">⬇️ Tải .txt</button>
+          </div>
+          <div class="log-feed" id="journal-full-log" style="max-height:480px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== ENDING SCREEN ==================== -->
+<section id="screen-ending" class="hidden">
+  <div class="wrap">
+    <div class="ending-card" id="ending-card"></div>
+  </div>
+</section>
+
+<!-- ==================== MODAL ==================== -->
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script>
+// ================= AUDIO (Web Audio API — offline friendly) =================
+let audioCtx = null;
+function playSfx(type = 'click') {
+  if (state && state.settings && !state.settings.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'click') {
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 0.05);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === 'good') {
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.07);
+      osc.frequency.setValueAtTime(784, now + 0.14);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now); osc.stop(now + 0.29);
+    } else if (type === 'bad') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.linearRampToValueAtTime(190, now + 0.2);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'drama') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.setValueAtTime(440, now + 0.08);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now); osc.stop(now + 0.23);
+    } else if (type === 'love') {
+      osc.frequency.setValueAtTime(587, now);
+      osc.frequency.setValueAtTime(740, now + 0.09);
+      osc.frequency.setValueAtTime(880, now + 0.18);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now); osc.stop(now + 0.35);
+    }
+  } catch (e) {}
+}
+
+// ================= STATIC GAME DATA =================
+const STORAGE_SAVE = 'doi_sinh_vien_save_v1';
+const STORAGE_ENDINGS = 'doi_sinh_vien_endings_v1';
+
+const GENDERS = [
+  { id: 'nu', label: 'Nữ', emoji: '👩‍🎓', pronoun: 'cô nàng', self: 'mình' },
+  { id: 'nam', label: 'Nam', emoji: '👨‍🎓', pronoun: 'anh chàng', self: 'mình' },
+  { id: 'khac', label: 'Khác', emoji: '🧑‍🎓', pronoun: 'bạn sinh viên', self: 'mình' },
+];
+
+const COLORS = ['#d4623e', '#3f7a5c', '#3d75a8', '#c9587a', '#734d7a', '#c98617'];
+
+const SCHOOLS = [
+  {
+    id: 'bk', name: 'ĐH Bách Khoa', short: 'Bách Khoa',
+    desc: 'Học nặng, ít rảnh nhưng lương thực tập cao.',
+    bonusText: '+10 Học lực, -5 Mood',
+    stats: { study: 10, mood: -5, grit: 5 },
+    majors: ['Công nghệ Thông tin', 'Công nghệ Thực phẩm', 'Kỹ thuật Cơ khí', 'Kỹ thuật Điện - Điện tử', 'Kỹ thuật Hóa học', 'Tự nhập ngành khác...']
+  },
+  {
+    id: 'kt', name: 'ĐH Kinh tế', short: 'Kinh tế',
+    desc: 'Năng động, nhiều CLB, dễ mở rộng quan hệ.',
+    bonusText: '+10 Uy tín, +200k',
+    stats: { charm: 10, money: 200 },
+    majors: ['Quản trị Kinh doanh', 'Marketing', 'Tài chính - Ngân hàng', 'Kinh doanh Quốc tế', 'Kế toán', 'Tự nhập ngành khác...']
+  },
+  {
+    id: 'nv', name: 'ĐH KHXH & Nhân văn', short: 'Nhân văn',
+    desc: 'Mộng mơ, nhiều câu chuyện & tình yêu đẹp.',
+    bonusText: '+10 Mood, +6 Bản lĩnh',
+    stats: { mood: 10, grit: 6, charm: 4 },
+    majors: ['Truyền thông & Báo chí', 'Tâm lý học', 'Ngôn ngữ Anh', 'Đông phương học', 'Văn học', 'Tự nhập ngành khác...']
+  },
+  {
+    id: 'yd', name: 'ĐH Y Dược', short: 'Y Dược',
+    desc: 'Siêu áp lực, cực kỳ tốn sức nhưng rất đáng nể.',
+    bonusText: '+14 Học lực, -6 HP',
+    stats: { study: 14, hp: -6, reputation: 8 },
+    majors: ['Y khoa', 'Dược học', 'Răng Hàm Mặt', 'Điều dưỡng', 'Y học dự phòng', 'Tự nhập ngành khác...']
+  },
+  {
+    id: 'mt', name: 'ĐH Mỹ thuật / Kiến trúc', short: 'Mỹ thuật',
+    desc: 'Sáng tạo bùng nổ, thức đêm chạy đồ án, tốn vật tư.',
+    bonusText: '+10 Uy tín, +8 Mood, -150k',
+    stats: { charm: 10, mood: 8, money: -150 },
+    majors: ['Thiết kế Đồ họa', 'Kiến trúc', 'Mỹ thuật Công nghiệp', 'Thiết kế Nội thất', 'Hoạt hình', 'Tự nhập ngành khác...']
+  },
+  {
+    id: 'custom', name: 'Trường khác (Tự nhập)', short: 'Tùy chọn',
+    desc: 'Tự đặt tên trường & ngành theo ý thích của bạn!',
+    bonusText: '+4 Mọi chỉ số chính',
+    stats: { study: 4, charm: 4, mood: 4, grit: 4 },
+    majors: ['Tự nhập ngành khác...']
+  }
+];
+
+const FAMILIES = [
+  {
+    id: 'vuotkho', name: 'Vượt khó', desc: 'Ví eo hẹp nhưng ý chí cực vững, dễ săn học bổng.',
+    allowance: 600, startMoney: 800,
+    bonusText: 'Vốn 800k • +12 Bản lĩnh',
+    stats: { grit: 12, study: 4 }
+  },
+  {
+    id: 'binhdan', name: 'Bình dân', desc: 'Vừa đủ sống, gia đình ấm áp luôn hỏi thăm.',
+    allowance: 1100, startMoney: 1400,
+    bonusText: 'Vốn 1tr4 • +8 Mood',
+    stats: { mood: 8, reputation: 5 }
+  },
+  {
+    id: 'khagia', name: 'Khá giả', desc: 'Thoải mái chi tiêu nhưng dễ bị soi mói/lợi dụng.',
+    allowance: 2100, startMoney: 3200,
+    bonusText: 'Vốn 3tr2 • +6 Uy tín',
+    stats: { charm: 6, grit: -4 }
+  },
+  {
+    id: 'hocthuat', name: 'Nhà nòi học thuật', desc: 'Bố mẹ làm giáo viên/trí thức, kỳ vọng GPA rất cao.',
+    allowance: 1250, startMoney: 1600,
+    bonusText: 'Vốn 1tr6 • +10 Học lực',
+    stats: { study: 10, mood: -4 }
+  }
+];
+
+const HOUSINGS = [
+  { id: 'ktx', name: 'Ký túc xá', rent: 200, desc: '200k/kỳ • Vui, hay drama', stats: { charm: 6, mood: 3 } },
+  { id: 'tro', name: 'Thuê trọ riêng', rent: 700, desc: '700k/kỳ • Tự do, tập trung', stats: { study: 5, grit: 5 } },
+  { id: 'nha', name: 'Ở cùng gia đình', rent: 0, desc: '0đ/kỳ • Đỡ tốn, hơi gò bó', stats: { hp: 8, charm: -3 } }
+];
+
+const TRAITS = [
+  { id: 'motsach', name: 'Mọt sách', desc: 'Học nhanh nhớ lâu, hơi ngại đám đông.', stats: { study: 10, charm: -3 } },
+  { id: 'huongngoai', name: 'Hướng ngoại', desc: 'Đi đâu cũng quen, kết bạn siêu nhanh.', stats: { charm: 10, mood: 5 } },
+  { id: 'phandame', name: 'Nhanh miệng phản dame', desc: 'Đụng là chạm, đối đáp cực sắc bén!', stats: { grit: 12, reputation: 2 } },
+  { id: 'caytien', name: 'Hệ cày tiền', desc: 'Làm thêm hiệu quả cao, biết tính toán.', stats: { money: 400, grit: 6 } }
+];
+
+const RANDOM_NAMES = [
+  'Trần Thảo Nhi', 'Lê Gia Bảo', 'Phạm Khánh An', 'Võ Nhật Minh',
+  'Đặng Phương Linh', 'Bùi Đức Anh', 'Nguyễn Hà My', 'Hoàng Tuấn Tú',
+  'Đỗ Ngọc Trâm', 'Huỳnh Quốc Khánh', 'Phan Tường Vy', 'Lý Hải Đăng'
+];
+
+const NPC_TEMPLATES = [
+  {
+    id: 'minhthu', name: 'Minh Thư', emoji: '📚', gender: 'nu',
+    role: 'Bạn học bá cùng khóa',
+    bio: 'Nhẹ nhàng, điểm lúc nào cũng top lớp. Hay cho mượn vở ôn thi nhưng hơi nhút nhát.',
+    color: '#3f7a5c', favGift: 'gift_sach', romanceable: true, isRival: false,
+    startAff: 20, giftLike: 'gift_tradao'
+  },
+  {
+    id: 'hoanghuy', name: 'Hoàng Huy', emoji: '🏀', gender: 'nam',
+    role: 'Đội trưởng CLB Thể thao',
+    bio: 'Cây hài giảng đường, nhiệt tình vô đối. Sẵn sàng đi ăn mì đêm lúc 11h khi bạn buồn.',
+    color: '#d4623e', favGift: 'gift_tainghe', romanceable: true, isRival: false,
+    startAff: 20, giftLike: 'gift_caphe'
+  },
+  {
+    id: 'khanhvy', name: 'Khánh Vy', emoji: '💅', gender: 'nu',
+    role: 'Trùm truyền thông & phản dame',
+    bio: 'Ngoài lạnh trong nóng, chuyên bóc mẽ mấy đứa giả tạo và cực kỳ bảo vệ bạn thân.',
+    color: '#c9587a', favGift: 'gift_son', romanceable: true, isRival: false,
+    startAff: 20, giftLike: 'gift_hoa'
+  },
+  {
+    id: 'baonam', name: 'Bảo Nam', emoji: '🎧', gender: 'nam',
+    role: 'Dân công nghệ trầm tính',
+    bio: 'Ít nói nhưng việc gì cũng làm tốt. Hay chia kèo làm thêm và sửa laptop miễn phí.',
+    color: '#3d75a8', favGift: 'gift_caphe', romanceable: true, isRival: false,
+    startAff: 20, giftLike: 'gift_sach'
+  },
+  {
+    id: 'thienan', name: 'Thiên Ân', emoji: '📷', gender: 'khac',
+    role: 'Đàn anh/chị CLB Nhiếp ảnh',
+    bio: 'Vibe nghệ sĩ bí ẩn, thích săn hoàng hôn sân thượng và nghe nhạc indie.',
+    color: '#8f6b4f', favGift: 'gift_film', romanceable: true, isRival: false,
+    startAff: 12, giftLike: 'gift_hoa'
+  },
+  {
+    id: 'gialinh', name: 'Gia Linh', emoji: '😒', gender: 'nu',
+    role: 'Đối thủ "con nhà người ta"',
+    bio: 'Hay liếc xéo, thích khoe thành tích và móc mỉa người khác. Nhưng đôi khi trông khá cô đơn...',
+    color: '#734d7a', favGift: 'gift_hoa', romanceable: true, isRival: true,
+    startAff: -15, giftLike: 'gift_tradao'
+  },
+  {
+    id: 'tuankiet', name: 'Tuấn Kiệt', emoji: '🤨', gender: 'nam',
+    role: 'Leader toxic trong CLB',
+    bio: 'Thích thể hiện quyền lực, hay đẩy deadline sang đàn em rồi nhận công. Rất đáng để phản dame!',
+    color: '#6b4d57', favGift: 'gift_caphe', romanceable: false, isRival: true,
+    startAff: -20, giftLike: 'gift_tainghe'
+  },
+  {
+    id: 'cohuong', name: 'Cô Hương', emoji: '👩‍🏫', gender: 'nu',
+    role: 'Cố vấn học tập',
+    bio: 'Nghiêm khắc nhưng rất thương sinh viên chịu khó. Nắm chìa khóa học bổng & thực tập xịn.',
+    color: '#4e6e58', favGift: 'gift_sach', romanceable: false, isRival: false,
+    startAff: 25, giftLike: 'gift_hoa'
+  }
+];
+
+const ITEMS = [
+  // Consumables
+  { id: 'mitom', name: 'Mì tôm trứng xúc xích', cat: 'consumable', icon: '🍜', price: 35, desc: '+12 HP, +6 Mood • Món cứu đói huyền thoại cuối tháng.', effect: { hp: 12, mood: 6 } },
+  { id: 'trasua', name: 'Trà sữa full topping', cat: 'consumable', icon: '🧋', price: 55, desc: '+16 Mood, +5 HP • Chữa lành tức thì sau giờ học căng.', effect: { mood: 16, hp: 5 } },
+  { id: 'caphemuoi', name: 'Cà phê muối tỉnh táo', cat: 'consumable', icon: '☕', price: 45, desc: '+1 AP ngay lập tức, -4 HP • Cứu cánh mùa deadline!', effect: { ap: 1, hp: -4, study: 3 } },
+  { id: 'comtam', name: 'Cơm tấm sườn bì chả', cat: 'consumable', icon: '🍛', price: 65, desc: '+22 HP, +8 Mood • Nạp đầy năng lượng chiến tiếp.', effect: { hp: 22, mood: 8 } },
+  { id: 'vitamin', name: 'Hộp vitamin tổng hợp', cat: 'consumable', icon: '💊', price: 110, desc: '+30 HP, +6 Bản lĩnh • Chống sập nguồn mùa thi.', effect: { hp: 30, grit: 6 } },
+  { id: 'vephim', name: 'Vé xem phim cuối tuần', cat: 'consumable', icon: '🎟️', price: 140, desc: '+24 Mood, +5 Uy tín • Quên hết bài tập trong 2 tiếng.', effect: { mood: 24, charm: 5 } },
+
+  // Gear (passive buffs each turn)
+  { id: 'sotay', name: 'Sổ tay bullet journal', cat: 'gear', icon: '📒', price: 180, desc: 'Trang bị: Mỗi chặng tự động +3 Học lực, +2 Mood.', passive: { study: 3, mood: 2 } },
+  { id: 'tainghe_pro', name: 'Tai nghe chống ồn', cat: 'gear', icon: '🎧', price: 480, desc: 'Trang bị: Mỗi chặng tự động +4 Mood, +2 Học lực.', passive: { mood: 4, study: 2 } },
+  { id: 'laptop', name: 'Laptop cũ bền bỉ', cat: 'gear', icon: '💻', price: 950, desc: 'Trang bị: Mở việc Freelance lương cao & +3 Học lực mỗi chặng.', passive: { study: 3, money: 80 } },
+  { id: 'xe', name: 'Xe máy cũ tiết kiệm xăng', cat: 'gear', icon: '🛵', price: 1350, desc: 'Trang bị: Mỗi chặng đỡ tốn sức (+4 HP) & +3 Uy tín.', passive: { hp: 4, charm: 3 } },
+  { id: 'the_tv', name: 'Thẻ thành viên thư viện VIP', cat: 'gear', icon: '🪪', price: 290, desc: 'Trang bị: Mỗi chặng +4 Học lực & +2 Bản lĩnh.', passive: { study: 4, grit: 2 } },
+
+  // Gifts for NPCs
+  { id: 'gift_tradao', name: 'Ly trà đào cam sả', cat: 'gift', icon: '🍹', price: 45, desc: 'Quà tặng: Dễ thương, hợp gu nhiều bạn học.', gift: true },
+  { id: 'gift_caphe', name: 'Cà phê phin rang xay', cat: 'gift', icon: '🫘', price: 90, desc: 'Quà tặng: Cực hợp Bảo Nam, Hoàng Huy, Tuấn Kiệt.', gift: true },
+  { id: 'gift_sach', name: 'Tiểu thuyết cũ bìa đẹp', cat: 'gift', icon: '📖', price: 110, desc: 'Quà tặng: Rất được lòng Minh Thư & Cô Hương.', gift: true },
+  { id: 'gift_son', name: 'Son dưỡng môi bản giới hạn', cat: 'gift', icon: '💄', price: 165, desc: 'Quà tặng: Khánh Vy mê tít món này!', gift: true },
+  { id: 'gift_tainghe', name: 'Tai nghe dây retro', cat: 'gift', icon: '🎼', price: 190, desc: 'Quà tặng: Món tủ của Hoàng Huy.', gift: true },
+  { id: 'gift_film', name: 'Cuộn film màu 35mm', cat: 'gift', icon: '🎞️', price: 220, desc: 'Quà tặng: Bảo vật của Thiên Ân.', gift: true },
+  { id: 'gift_hoa', name: 'Bó hoa hướng dương', cat: 'gift', icon: '🌻', price: 150, desc: 'Quà tặng: Đốn tim crush & làm dịu cả Gia Linh.', gift: true },
+];
+
+const PHASES = ['Đầu kỳ', 'Giữa kỳ', 'Chạy deadline', 'Thi cuối kỳ'];
+const PHASE_META = [
+  { cls: 'morning', title: 'Đầu học kỳ mới', desc: 'Không khí còn thong thả — rất hợp kết bạn, đi làm thêm hoặc sắm đồ.', emoji: '🌤️' },
+  { cls: 'midterm', title: 'Tuần thi giữa kỳ', desc: 'Thư viện bắt đầu đông nghịt. Cân bằng sức khỏe với điểm số nhé!', emoji: '📚' },
+  { cls: 'deadline', title: 'Mùa chạy deadline', desc: 'Đồ án dồn dập, nhóm dễ phát sinh drama — giữ vững tinh thần!', emoji: '🔥' },
+  { cls: 'exam', title: 'Thi cuối kỳ & Tổng kết', desc: 'Chặng quyết định GPA học kỳ và xét học bổng khuyến khích.', emoji: '🎯' }
+];
+
+// ================= EVENT DECK (30+ curated Vietnamese campus events) =================
+const EVENTS = [
+  // ---- Confontation / Bad People Events ("đối đáp với người xấu tính") ----
+  {
+    id: 'drama_freerider', tag: 'drama', tagLabel: '⚔️ Đối đáp • Nhóm học',
+    title: 'Đứa bạn cùng nhóm "ăn không ngồi rồi"',
+    body: 'Còn đúng 12 tiếng nộp slide thuyết trình, Tuấn Kiệt mới nhắn: "Ủa phần của tao tưởng mày làm hộ rồi? Tao bận đi nhậu tí". Cả nhóm nhìn bạn chờ xem bạn xử lý ra sao.',
+    npc: 'tuankiet',
+    choices: [
+      {
+        text: 'Chụp màn hình lịch sử chat, tag tên rõ ràng & gửi thẳng cô Hương',
+        req: { stat: 'grit', val: 38 },
+        hint: 'Cần Bản lĩnh ≥ 38 • Phản dame công bằng',
+        resolve: s => {
+          s.stats.grit += 8; s.stats.reputation += 8; s.flags.clapbacks++;
+          changeAff(s, 'tuankiet', -15); changeAff(s, 'cohuong', 10);
+          return 'Bạn trình bày rành mạch, gửi kèm bằng chứng đóng góp. Tuấn Kiệt bị trừ điểm thẳng tay, còn cả nhóm nể bạn sát đất! (+8 Bản lĩnh, +8 Thanh danh, +10 Cô Hương)';
+        }
+      },
+      {
+        text: 'Bình tĩnh cà khịa lại giữa group: "Ai làm phần nấy, điểm cũng theo công sức nha"',
+        req: { stat: 'charm', val: 35 },
+        hint: 'Cần Uy tín ≥ 35 • Đáp trả sắc bén',
+        resolve: s => {
+          s.stats.charm += 7; s.stats.mood += 6; s.flags.clapbacks++;
+          changeAff(s, 'tuankiet', -10); changeAff(s, 'khanhvy', 8);
+          return 'Câu chốt nhẹ nhàng mà thấm đến tận óc. Tuấn Kiệt quê độ tự giác thức làm bù 3 trang slide ngay trong đêm! (+7 Uy tín, +6 Mood)';
+        }
+      },
+      {
+        text: 'Cắn răng gánh hết cho kịp deadline để giữ hòa khí',
+        hint: 'Mất sức nhưng yên chuyện tạm thời',
+        resolve: s => {
+          s.stats.hp -= 14; s.stats.mood -= 8; s.stats.study += 8;
+          return 'Bạn thức tới 4h sáng sửa bài thay hắn. Điểm bài nhóm cao nhưng mắt thâm quầng, trong lòng ấm ức mãi. (-14 HP, -8 Mood, +8 Học lực)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'drama_gialinh_mock', tag: 'drama', tagLabel: '⚔️ Đối đáp • Xấu tính',
+    title: 'Gia Linh móc mỉa giữa hành lang',
+    body: 'Vừa bước ra khỏi phòng học, Gia Linh nhìn chiếc túi/áo của bạn rồi cười khẩy với hội bạn: "Trường mình giờ ai cũng mặc đồ bình dân vậy à? Chắc phải tiết kiệm lắm nhỉ."',
+    npc: 'gialinh',
+    choices: [
+      {
+        text: 'Mỉm cười đáp trả: "Tài sản xịn nhất của mình là học lực với phép lịch sự đó"',
+        req: { stat: 'grit', val: 34 },
+        hint: 'Cần Bản lĩnh ≥ 34 • Phản dame chí mạng',
+        resolve: s => {
+          s.stats.grit += 9; s.stats.mood += 10; s.stats.charm += 5; s.flags.clapbacks++;
+          changeAff(s, 'gialinh', -8);
+          return 'Đám đông xung quanh "ồ" lên thích thú. Gia Linh đỏ bừng mặt không nói nổi câu nào rồi bỏ đi mất hút! (+9 Bản lĩnh, +10 Mood, +5 Uy tín)';
+        }
+      },
+      {
+        text: 'Phớt lờ bước thẳng, lấy điểm thi cao trả lời sau',
+        hint: 'Tập trung bản thân, không tốn hơi cãi',
+        resolve: s => {
+          s.stats.study += 7; s.stats.mood -= 4;
+          return 'Bạn không thèm chấp trẻ con. Cơn tức biến thành động lực cày bài cực cháy tối hôm đó. (+7 Học lực, -4 Mood)';
+        }
+      },
+      {
+        text: 'Hỏi ngược đầy tỉnh táo: "Ủa cậu đang gặp chuyện gì ở nhà nên khó ở với người khác à?"',
+        req: { stat: 'charm', val: 48 },
+        hint: 'Cần Uy tín ≥ 48 • Nhìn thấu tâm lý',
+        resolve: s => {
+          s.stats.reputation += 10; s.stats.charm += 6; s.flags.clapbacks++;
+          changeAff(s, 'gialinh', 18);
+          return 'Gia Linh sững người một nhịp, ánh mắt chợt dịu xuống rồi lẩm bẩm "Xin lỗi..." trước khi quay đi. Có vẻ đằng sau vẻ chảnh chọe ấy là nhiều áp lực. (+18 Gia Linh, +10 Thanh danh)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'drama_club_senior', tag: 'drama', tagLabel: '⚔️ Đối đáp • CLB',
+    title: 'Bị nhận vơ công sức trước sân khấu',
+    body: 'Bạn cày suốt tuần làm poster cho đêm nhạc CLB. Lúc tổng kết, Tuấn Kiệt bước lên cầm mic nhận hết ý tưởng về mình, chỉ lướt qua bạn như "người phụ việc".',
+    npc: 'tuankiet',
+    choices: [
+      {
+        text: 'Đứng dậy hỏi vui nhưng sắc: "À hóa ra anh sửa cái gì nhỉ? File gốc em vẫn giữ trên Drive nè!"',
+        req: { stat: 'grit', val: 44 },
+        hint: 'Cần Bản lĩnh ≥ 44 • Chặn đứng ngay tại chỗ',
+        resolve: s => {
+          s.stats.charm += 12; s.stats.grit += 8; s.stats.mood += 8; s.flags.clapbacks++;
+          changeAff(s, 'tuankiet', -15);
+          return 'Cả hội trường vỗ tay rần rần. Ban chủ nhiệm xem lại file gốc rồi trao hẳn vai trò phó ban thiết kế cho bạn! (+12 Uy tín, +8 Bản lĩnh)';
+        }
+      },
+      {
+        text: 'Gặp riêng Khánh Vy nhờ đẩy bài hậu trường đúng tên tác giả',
+        req: { npc: 'khanhvy', val: 35 },
+        hint: 'Cần thân thiết với Khánh Vy ≥ 35',
+        resolve: s => {
+          s.stats.charm += 9; s.stats.mood += 9; s.flags.clapbacks++;
+          changeAff(s, 'khanhvy', 12);
+          return 'Khánh Vy cười khẩy "Để tao!" — đúng 1 tiếng sau bài đăng fanpage ghi công bạn to đùng ở dòng đầu. Đúng là có bạn thân chất! (+9 Uy tín, +12 Khánh Vy)';
+        }
+      },
+      {
+        text: 'Im lặng rút kinh nghiệm, lần sau làm gì cũng ký tên sẵn',
+        hint: 'Tránh rắc rối, tăng nhẹ kinh nghiệm',
+        resolve: s => {
+          s.stats.grit += 4; s.stats.mood -= 6;
+          return 'Bạn nuốt cục tức vào trong và rút ra bài học để đời khi làm việc tập thể. (+4 Bản lĩnh, -6 Mood)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'drama_rumor', tag: 'drama', tagLabel: '⚔️ Đối đáp • Thị phi',
+    title: 'Tin đồn thất thiệt trên confession trường',
+    body: 'Sáng mở điện thoại, tim bạn hẫng một nhịp: ai đó đăng bài ẩn danh bóng gió bạn "đua đòi, lấy lòng giảng viên để xin điểm". Lượng bình luận tăng vèo vèo.',
+    choices: [
+      {
+        text: 'Vào bình luận công khai bằng bảng điểm minh bạch + thái độ đĩnh đạc',
+        req: { stat: 'study', val: 48 },
+        hint: 'Cần Học lực ≥ 48 • Dập tin đồn bằng thực lực',
+        resolve: s => {
+          s.stats.reputation += 12; s.stats.charm += 8; s.flags.clapbacks++;
+          return 'Cả trường quay xe khen bạn bản lĩnh và học giỏi thật. Admin confession phải xin lỗi và gỡ bài ngay trong chiều! (+12 Thanh danh, +8 Uy tín)';
+        }
+      },
+      {
+        text: 'Kệ đời, đi ăn ngon một bữa cùng bạn thân rồi tập trung học',
+        hint: 'Mất chút uy tín tạm thời nhưng giữ tinh thần tốt',
+        resolve: s => {
+          s.stats.mood += 8; s.stats.charm -= 4;
+          return 'Bạn tắt thông báo, tận hưởng một buổi tối bình yên. Hai tuần sau ai cũng quên mất bài viết đó. (+8 Mood, -4 Uy tín)';
+        }
+      },
+      {
+        text: 'Tức giận cãi tay đôi với từng comment ẩn danh tới nửa đêm',
+        hint: 'Rủi ro mệt mỏi & tụt điểm tinh thần',
+        resolve: s => {
+          s.stats.mood -= 14; s.stats.hp -= 8; s.stats.grit += 2;
+          return 'Cãi với người nấp sau bàn phím chỉ khiến bạn kiệt sức và ngủ muộn. Sáng hôm sau còn suýt trễ tiết 1! (-14 Mood, -8 HP)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'drama_parttime_boss', tag: 'drama', tagLabel: '⚔️ Đối đáp • Làm thêm',
+    title: 'Khách hàng hạch sách ở quán làm thêm',
+    body: 'Một vị khách khó tính đập bàn mắng bạn trước cả quán chỉ vì quán đông ra đồ chậm 5 phút, dù bạn đã xin lỗi rất lịch sự.',
+    choices: [
+      {
+        text: 'Giữ giọng điềm tĩnh, bảo vệ mình đúng mực & gọi quản lý check camera',
+        req: { stat: 'grit', val: 40 },
+        hint: 'Cần Bản lĩnh ≥ 40',
+        resolve: s => {
+          s.stats.grit += 8; s.stats.money += 180; s.stats.reputation += 6; s.flags.clapbacks++;
+          return 'Quản lý đứng về phía bạn, các bàn bên còn tip thêm 180k vì quý cách cư xử văn minh của bạn! (+180k, +8 Bản lĩnh)';
+        }
+      },
+      {
+        text: 'Cúi đầu xin lỗi liên tục cho xong ca làm',
+        hint: 'Nhận lương bình thường nhưng tủi thân',
+        resolve: s => {
+          s.stats.mood -= 10; s.stats.money += 100;
+          return 'Hết ca bạn ngồi thừ ở bậc thềm mất 10 phút, nhưng ít ra vẫn nhận đủ công ca tối. (+100k, -10 Mood)';
+        }
+      }
+    ]
+  },
+
+  // ---- Romance Events ("tình yêu học trò") ----
+  {
+    id: 'love_rain', tag: 'love', tagLabel: '💖 Tình yêu học trò',
+    title: 'Cơn mưa rào bất chợt ở hiên giảng đường',
+    body: 'Chiều tan học trời đổ mưa trắng xóa. Bạn quên mang ô, thì bỗng một người quen nghiêng chiếc ô màu xanh đứng cạnh: "Về chung không, đứng đây ướt hết đó."',
+    dynamicNpc: 'romance',
+    choices: [
+      {
+        text: 'Vui vẻ nhận lời & rủ ghé trú quán trà nóng đầu ngõ',
+        hint: 'Tăng mạnh tình cảm với người ấy!',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'minhthu';
+          changeAff(s, id, 16); s.stats.mood += 14; s.stats.money -= 50;
+          return `Hai người che chung một chiếc ô dưới tiếng mưa rơi rả rích, nói chuyện không dứt bên ly trà nóng. Tim đập lỡ mất một nhịp! (+16 ${npcName(id)}, +14 Mood, -50k)`;
+        }
+      },
+      {
+        text: 'Ngại ngùng cười bảo "Không sao, mình chạy bộ được" rồi lách mưa đi luôn',
+        hint: 'Tiết kiệm nhưng hơi tiếc...',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'minhthu';
+          changeAff(s, id, 3); s.stats.hp -= 6;
+          return `Về tới phòng tóc ướt sũng mà vẫn tiếc hùi hụi khoảnh khắc vừa rồi. (+3 ${npcName(id)}, -6 HP)`;
+        }
+      }
+    ]
+  },
+  {
+    id: 'love_library_note', tag: 'love', tagLabel: '💖 Tình yêu học trò',
+    title: 'Mảnh giấy nhớ trên bàn thư viện',
+    body: 'Lúc quay lại chỗ ngồi sau khi đi lấy nước, bạn thấy một hộp sữa ấm kèm mẩu giấy viết tay nắn nót: "Đừng thức khuya quá nhé, thi tốt nha!"',
+    dynamicNpc: 'romance',
+    choices: [
+      {
+        text: 'Mỉm cười viết trả lời hẹn sau kỳ thi đi ăn kem cùng nhau',
+        hint: 'Cơ hội mở ra một buổi hẹn siêu dễ thương',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'hoanghuy';
+          changeAff(s, id, 14); s.stats.mood += 15; s.stats.study += 4;
+          return `Cả buổi ôn thi hôm ấy bỗng nhẹ bẫng. Bạn cảm thấy mình vừa có thêm lý do để yêu năm tháng đại học này hơn! (+14 ${npcName(id)}, +15 Mood)`;
+        }
+      },
+      {
+        text: 'Giữ lại mảnh giấy kẹp vào sổ tay làm kỷ niệm',
+        hint: 'Nhẹ nhàng, tăng tinh thần và học lực',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'hoanghuy';
+          changeAff(s, id, 8); s.stats.study += 6; s.stats.mood += 8;
+          return `Mảnh giấy nhỏ nằm yên giữa trang sách đại cương. Lòng ấm áp đến lạ. (+8 ${npcName(id)}, +6 Học lực, +8 Mood)`;
+        }
+      }
+    ]
+  },
+  {
+    id: 'love_festival', tag: 'love', tagLabel: '💖 Thanh xuân & Tình cảm',
+    title: 'Đêm nhạc hội sân trường rực ánh đèn',
+    body: 'Ban nhạc đang chơi bản ballad dịu dàng giữa sân trường lộng gió. Người bạn đang thương đứng ngay bên cạnh, ánh đèn vàng hắt lên khuôn mặt rất gần.',
+    dynamicNpc: 'romance',
+    choices: [
+      {
+        text: 'Lấy hết can đảm chia một bên tai nghe / nắm tay nhẹ theo điệu nhạc',
+        req: { stat: 'charm', val: 30 },
+        hint: 'Cần Uy tín ≥ 30 • Khoảnh khắc rung động!',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'khanhvy';
+          changeAff(s, id, 20); s.stats.mood += 18;
+          if (getNpc(s, id) && getNpc(s, id).aff >= 75 && !s.loverId && getNpc(s, id).romanceable) {
+            s.loverId = id;
+            s.flags.dated = true;
+            return `Giữa tiếng hát vang lên, người ấy quay sang khẽ cười: "Làm người yêu mình nhé?" — và bạn gật đầu thật nhanh! Chính thức thành đôi với ${npcName(id)}! 💖`;
+          }
+          return `Không khí ngọt lịm như phim điện ảnh thanh xuân. Mối quan hệ với ${npcName(id)} tiến thêm một bước rất dài! (+20 ${npcName(id)}, +18 Mood)`;
+        }
+      },
+      {
+        text: 'Chụp chung một tấm ảnh thật vui cùng hội bạn',
+        hint: 'An toàn, ấm áp, cộng Mood',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'hoanghuy';
+          changeAff(s, id, 9); s.stats.mood += 12; s.stats.charm += 4;
+          return `Cả đám cười tươi rạng rỡ dưới ánh pháo giấy. Một kỷ niệm đẹp không bao giờ phai! (+9 ${npcName(id)}, +12 Mood)`;
+        }
+      }
+    ]
+  },
+  {
+    id: 'love_misunderstand', tag: 'love', tagLabel: '💖 Thử thách tình cảm',
+    title: 'Hiểu lầm nho nhỏ vì tin nhắn "seen"',
+    body: 'Cả hai đều bận chạy deadline nên nhắn tin cộc lốc, dễ khiến đối phương nghĩ bạn lạnh nhạt. Không khí giữa hai người bỗng hơi chùng xuống.',
+    dynamicNpc: 'loverOrCrush',
+    choices: [
+      {
+        text: 'Chủ động gọi điện thẳng thắn nói rõ & xin lỗi vì quá bận',
+        hint: 'Trưởng thành, giải quyết tận gốc',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'minhthu';
+          changeAff(s, id, 14); s.stats.mood += 10; s.stats.grit += 5;
+          return `Chỉ 5 phút nói chuyện thật lòng đã tan biến hết hiểu lầm. Thật ra đối phương cũng đang nhớ bạn nhiều lắm! (+14 ${npcName(id)}, +10 Mood)`;
+        }
+      },
+      {
+        text: 'Tự ái im lặng chờ người kia nhắn trước',
+        hint: 'Có thể làm rạn nứt tình cảm',
+        resolve: (s, npc) => {
+          const id = npc ? npc.id : 'minhthu';
+          changeAff(s, id, -10); s.stats.mood -= 8;
+          return `Cả hai im lặng tận ba ngày đầy mệt mỏi. Tình cảm có phần xa cách đi đôi chút... (-10 ${npcName(id)}, -8 Mood)`;
+        }
+      }
+    ]
+  },
+
+  // ---- Study & Campus Events ----
+  {
+    id: 'study_scholarship', tag: 'study', tagLabel: '🎓 Học thuật',
+    title: 'Cơ hội xét học bổng khuyến khích',
+    body: 'Bảng thông báo dán tin danh sách ứng viên học bổng kỳ này! Nếu đạt tiêu chuẩn học lực và hạnh kiểm, bạn sẽ đỡ hẳn gánh nặng tiền sinh hoạt.',
+    choices: [
+      {
+        text: 'Hoàn thiện hồ sơ minh chứng & nộp ngay cho cô Hương',
+        req: { stat: 'study', val: 45 },
+        hint: 'Cần Học lực ≥ 45 • Nhận học bổng lớn!',
+        resolve: s => {
+          const bonus = s.profile.familyId === 'vuotkho' ? 1400 : 950;
+          s.stats.money += bonus; s.stats.reputation += 10; s.stats.mood += 14; s.flags.scholarships++;
+          changeAff(s, 'cohuong', 12);
+          return `Ting ting! Bạn chính thức nhận Học bổng trị giá ${fmtMoney(bonus)}! Bố mẹ ở nhà nghe tin vui đến mức khoe hết hàng xóm. (+${fmtMoney(bonus)}, +10 Thanh danh)`;
+        }
+      },
+      {
+        text: 'Chưa đủ tự tin, hẹn học kỳ sau cố gắng hơn',
+        hint: 'Cộng thêm động lực học',
+        resolve: s => {
+          s.stats.study += 6; s.stats.grit += 4;
+          return 'Bạn nhìn bảng điểm của các bạn đạt học bổng rồi tự nhủ kỳ sau nhất định phải có tên mình! (+6 Học lực, +4 Bản lĩnh)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'study_surprise_quiz', tag: 'study', tagLabel: '📚 Giảng đường',
+    title: 'Giảng viên gọi lên bảng đột xuất!',
+    body: 'Cả lớp im phăng phắc. Thầy/cô lia bút xuống danh sách rồi dừng đúng ở tên bạn: "Mời em lên giải câu khó nhất chương này!"',
+    choices: [
+      {
+        text: 'Tự tin bước lên bảng giải từng bước rõ ràng',
+        req: { stat: 'study', val: 38 },
+        hint: 'Cần Học lực ≥ 38 • Cộng điểm quá trình!',
+        resolve: s => {
+          s.stats.study += 10; s.stats.charm += 6; s.stats.mood += 8;
+          return 'Bạn giải mượt từ đầu tới cuối, cả lớp vỗ tay khâm phục. Giảng viên thưởng ngay +1 điểm cộng giữa kỳ! (+10 Học lực, +6 Uy tín)';
+        }
+      },
+      {
+        text: 'Chém gió duyên dáng những ý mình nhớ được & cầu cứu ánh mắt bạn thân',
+        hint: 'May rủi dựa vào độ thân thiết bạn thân',
+        resolve: s => {
+          if (Math.random() < 0.65) {
+            s.stats.mood += 6; s.stats.charm += 4; s.stats.study += 4;
+            return 'Nhờ bạn thân ra hiệu lén từ bàn dưới, bạn vượt ải ngoạn mục trong tiếng cười khúc khích! (+4 Học lực, +6 Mood)';
+          } else {
+            s.stats.mood -= 8; s.stats.charm -= 3;
+            return 'Hơi ấp úng nên bị nhắc về ôn kỹ hơn. Ngồi xuống mà tai nóng bừng... (-8 Mood, -3 Uy tín)';
+          }
+        }
+      }
+    ]
+  },
+  {
+    id: 'study_hackathon', tag: 'study', tagLabel: '🏆 Cuộc thi',
+    title: 'Cuộc thi học thuật / ý tưởng khởi nghiệp',
+    body: 'Trường phát động sân chơi sáng tạo liên khoa với giải thưởng tiền mặt hấp dẫn. Bạn thân rủ bạn lập đội tham gia!',
+    choices: [
+      {
+        text: 'Chơi lớn! Thức hai đêm làm sản phẩm dự thi',
+        req: { stat: 'hp', val: 30 },
+        hint: 'Tốn HP nhưng phần thưởng xứng đáng',
+        resolve: s => {
+          s.stats.hp -= 16;
+          if (s.stats.study >= 42 || s.stats.charm >= 42) {
+            s.stats.money += 1200; s.stats.reputation += 12; s.stats.study += 8; s.stats.mood += 14;
+            s.flags.awards++;
+            return 'Đội bạn xuất sắc giành Giải Nhì toàn trường! Cầm tấm bảng giải thưởng chụp hình kỷ niệm rực rỡ (+1.200k, +12 Thanh danh, +8 Học lực)!';
+          }
+          s.stats.study += 8; s.stats.charm += 6; s.stats.mood += 4;
+          return 'Chưa chạm giải cao nhưng trải nghiệm pitch trước ban giám khảo giúp bạn trưởng thành hơn rất nhiều! (+8 Học lực, +6 Uy tín)';
+        }
+      },
+      {
+        text: 'Đi cổ vũ cho vui, giữ sức lo môn chuyên ngành',
+        hint: 'An toàn, hồi nhẹ Mood',
+        resolve: s => {
+          s.stats.mood += 8; s.stats.study += 4;
+          return 'Ngồi khán đài vỗ tay học hỏi ý tưởng của các đội khác cũng thú vị không kém! (+8 Mood, +4 Học lực)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'study_internship', tag: 'study', tagLabel: '💼 Hướng nghiệp',
+    title: 'Thư mời thực tập có lương!',
+    body: 'Một công ty uy tín đang tìm sinh viên năng động phụ việc theo dự án bán thời gian. Cô Hương bảo vị trí này rất hợp hồ sơ của bạn.',
+    minTurn: 10,
+    choices: [
+      {
+        text: 'Gửi CV & chuẩn bị phỏng vấn nghiêm túc',
+        req: { stat: 'study', val: 50 },
+        hint: 'Cần Học lực ≥ 50 • Lương cao & điểm cộng tương lai',
+        resolve: s => {
+          s.stats.money += 1500; s.stats.study += 7; s.stats.grit += 8; s.stats.hp -= 10; s.flags.intern = true;
+          return 'Bạn đậu phỏng vấn ngay vòng đầu! Vừa có lương 1.500k đợt này vừa ghi thêm dòng cực sáng vào CV tương lai! (+1.500k, +8 Bản lĩnh)';
+        }
+      },
+      {
+        text: 'Từ chối lịch sự để ưu tiên học kỳ trọn vẹn',
+        hint: 'Giữ cân bằng sức khỏe & điểm số',
+        resolve: s => {
+          s.stats.hp += 6; s.stats.study += 6;
+          return 'Chọn bước đi chắc chắn cũng rất tốt — bạn dành trọn năng lượng cải thiện điểm chuyên ngành. (+6 HP, +6 Học lực)';
+        }
+      }
+    ]
+  },
+
+  // ---- Family & Life Events ("gia cảnh") ----
+  {
+    id: 'family_parcel', tag: 'family', tagLabel: '📦 Gia đình',
+    title: 'Thùng đồ quê mẹ gửi lên xe khách!',
+    body: 'Sáng sớm bác tài gọi ra nhận thùng xốp nặng trịch: gà kho, trái cây sạch, bánh quê và một phong bì mỏng mẹ giấu kín trong gói quần áo.',
+    choices: [
+      {
+        text: 'Gọi video về cảm ơn mẹ & chia trái cây cho bạn cùng phòng/bạn thân',
+        hint: 'Tăng Mood, HP & tình cảm bạn bè',
+        resolve: s => {
+          s.stats.hp += 14; s.stats.mood += 16; s.stats.money += 350; s.stats.charm += 5;
+          if (s.bestieId) changeAff(s, s.bestieId, 10);
+          return `Vị cơm nhà làm sống mũi bạn cay cay. Bạn thân khen món mẹ làm ngon số một! (+14 HP, +16 Mood, +350k, +10 ${npcName(s.bestieId)})`;
+        }
+      },
+      {
+        text: 'Nhắn gửi mẹ giữ tiền lại đừng lo cho con, con tự lập được',
+        hint: 'Tăng Bản lĩnh & Thanh danh',
+        resolve: s => {
+          s.stats.grit += 10; s.stats.reputation += 8; s.stats.hp += 10; s.stats.mood += 10;
+          return 'Mẹ cười bảo "Lớn rồi đó ha!", lòng bạn tràn đầy tự hào và trách nhiệm. (+10 Bản lĩnh, +8 Thanh danh, +10 HP)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'family_tet_compare', tag: 'family', tagLabel: '🧧 Gia đình • Đối đáp',
+    title: 'Họ hàng hỏi câu "Con nhà người ta"',
+    body: 'Về quê ăn giỗ, một người họ hàng cười ha hả hỏi lớn giữa bàn tiệc: "Nghe bảo cháu học trường đó ra khó xin việc lắm? Con bác lương nghìn đô rồi đó!"',
+    choices: [
+      {
+        text: 'Cười tươi đáp lễ lịch sự nhưng tự tin về lộ trình riêng của mình',
+        req: { stat: 'grit', val: 30 },
+        hint: 'Cần Bản lĩnh ≥ 30 • Vừa lễ phép vừa chất!',
+        resolve: s => {
+          s.stats.grit += 8; s.stats.reputation += 8; s.stats.mood += 8; s.flags.clapbacks++;
+          return 'Bố mẹ bạn cười rạng rỡ tự hào vì con mình ăn nói chững chạc, khéo léo. Người họ hàng gật gù chuyển chủ đề ngay! (+8 Bản lĩnh, +8 Thanh danh)';
+        }
+      },
+      {
+        text: 'Gật đầu cười trừ rồi trốn ra sau nhà ăn bánh',
+        hint: 'Đỡ đau đầu, mất chút Mood',
+        resolve: s => {
+          s.stats.mood -= 5; s.stats.hp += 6;
+          return 'Bạn chọn yên bình thay vì tranh luận ngày sum họp. Ăn thêm miếng bánh chưng cho ấm bụng! (-5 Mood, +6 HP)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'family_hardship', tag: 'family', tagLabel: '💸 Biến cố gia đình',
+    title: 'Khoản chi bất ngờ ở nhà',
+    body: 'Ba mẹ hơi e ngại báo tháng này gia đình có việc đột xuất nên có thể gửi tiền trễ. Họ bảo bạn đừng lo quá, nhưng bạn nghe giọng mẹ hơi mệt.',
+    choices: [
+      {
+        text: 'Tự nhận thêm ca làm / dùng tiền tiết kiệm trang trải giúp nhà',
+        hint: 'Tốn tiền/sức nhưng cực kỳ trưởng thành',
+        resolve: s => {
+          const loss = Math.min(s.stats.money, 450);
+          s.stats.money -= loss; s.stats.hp -= 8; s.stats.grit += 12; s.stats.reputation += 10;
+          return `Bạn tự xoay sở không nhận thêm đồng nào tháng này, lại gửi hỏi thăm ba mẹ mỗi tối. (+12 Bản lĩnh, +10 Thanh danh, -${fmtMoney(loss)})`;
+        }
+      },
+      {
+        text: 'Tâm sự với cô Hương / bạn thân để tìm kèo gia sư ổn định',
+        hint: 'Giải pháp thông minh, kết nối bền chặt',
+        resolve: s => {
+          s.stats.money += 400; s.stats.grit += 6;
+          if (s.bestieId) changeAff(s, s.bestieId, 8);
+          return 'Nhờ mối quen giới thiệu lớp dạy kèm buổi tối, bạn vừa đủ chi phí sinh hoạt vừa yên tâm học! (+400k, +6 Bản lĩnh)';
+        }
+      }
+    ]
+  },
+
+  // ---- Daily Life / Dorm / Random Fun Events ----
+  {
+    id: 'life_karaoke', tag: 'life', tagLabel: '🏠 Đời sống trọ/KTX',
+    title: 'Hàng xóm hát karaoke lúc 12h đêm',
+    body: 'Ngày mai có bài kiểm tra mà phòng kế bên bật loa kéo hát "Cắt đôi nỗi sầu" vang cả dãy hành lang. Bạn trùm gối kín tai vẫn không ngủ nổi.',
+    choices: [
+      {
+        text: 'Nhắc nhẹ lịch sự qua tin nhắn / sang gõ cửa nhờ giảm âm lượng',
+        req: { stat: 'grit', val: 25 },
+        hint: 'Cần Bản lĩnh ≥ 25',
+        resolve: s => {
+          s.stats.hp += 8; s.stats.grit += 5; s.stats.mood += 4;
+          return 'Thái độ tử tế nhưng rõ ràng của bạn làm phòng bên ngại ngùng tắt loa ngay sau 1 phút. Ngủ ngon lành tới sáng! (+8 HP, +5 Bản lĩnh)';
+        }
+      },
+      {
+        text: 'Đeo tai nghe bật nhạc trắng rồi ngồi ôn nốt phần còn lại',
+        hint: 'Mệt hơn xíu nhưng thuộc bài hơn',
+        resolve: s => {
+          s.stats.hp -= 8; s.stats.study += 7;
+          return 'Sáng ra ngáp ngắn ngáp dài nhưng làm bài trắc nghiệm mượt bất ngờ! (-8 HP, +7 Học lực)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'life_cat', tag: 'life', tagLabel: '🐱 Khoảnh khắc dễ thương',
+    title: 'Bé mèo tam thể trước cổng trường',
+    body: 'Trên đường về trọ, bạn bắt gặp một bé mèo mướp tròn vo nằm ườn dưới gốc cây me, kêu meo meo đòi vuốt ve.',
+    choices: [
+      {
+        text: 'Mua gói pate nhỏ cho bé ăn rồi chụp 10 tấm hình',
+        hint: 'Chữa lành tâm hồn siêu đỉnh',
+        resolve: s => {
+          s.stats.money -= 25; s.stats.mood += 16; s.stats.reputation += 4;
+          return 'Bé mèo dụi đầu vào tay bạn mãi không rời. Mọi mệt mỏi hôm nay tan biến hết sạch! (-25k, +16 Mood)';
+        }
+      },
+      {
+        text: 'Ngồi vuốt ve 5 phút rồi tạm biệt về ăn cơm',
+        hint: 'Miễn phí, vẫn vui cả ngày',
+        resolve: s => {
+          s.stats.mood += 9;
+          return 'Năng lượng tích cực đầy ắp! (+9 Mood)';
+        }
+      }
+    ]
+  },
+  {
+    id: 'life_phone_scam', tag: 'life', tagLabel: '⚠️ Đời sống',
+    title: 'Tin nhắn mời "Việc nhẹ lương cao tại nhà"',
+    body: 'Một tài khoản lạ nhắn: "Chốt đơn Shopee ảo kiếm 500k/giờ, chuyển trước 300k đặt cọc nhé em!" Nghe quá thơm so với ví tiền cuối tháng...',
+    choices: [
+      {
+        text: 'Block thẳng tay & đăng cảnh báo cho nhóm lớp',
+        hint: 'Tỉnh táo, được cộng điểm bản lĩnh & uy tín',
+        resolve: s => {
+          s.stats.grit += 7; s.stats.reputation += 7; s.stats.charm += 4;
+          return 'Bạn đã cứu khối đứa bạn cùng lớp khỏi cú lừa! Đúng là sinh viên thời đại số tỉnh táo. (+7 Bản lĩnh, +7 Thanh danh)';
+        }
+      },
+      {
+        text: 'Tò mò thử chuyển cọc nhỏ xem sao...',
+        hint: 'Rủi ro rất cao!',
+        resolve: s => {
+          const lost = Math.min(s.stats.money, 300);
+          s.stats.money -= lost; s.stats.mood -= 15; s.stats.grit += 3;
+          return `Vừa chuyển ${fmtMoney(lost)} xong là đối phương chặn số ngay tắp lự! Bài học đắt giá về đời... (-${fmtMoney(lost)}, -15 Mood)`;
+        }
+      }
+    ]
+  },
+  {
+    id: 'life_bestie_night', tag: 'life', tagLabel: '🤝 Tình bạn',
+    title: 'Cuộc hẹn trà chanh tâm sự đêm',
+    body: 'Bạn thân nhắn: "Tao mới rớt phỏng vấn / buồn quá, ra quán cũ tám chuyện tí không?" — dù bạn cũng đang hơi mệt.',
+    choices: [
+      {
+        text: 'Chạy ra ngay, bao bạn ly trà chanh & ngồi nghe tới khuya',
+        hint: 'Gắn kết sâu sắc tình bạn thanh xuân',
+        resolve: s => {
+          s.stats.money -= 45; s.stats.hp -= 5; s.stats.mood += 14; s.stats.reputation += 6;
+          if (s.bestieId) changeAff(s, s.bestieId, 18);
+          return `Hai đứa ngồi nhìn xe chạy qua, cười nói đến nhẹ nhõm. Đôi khi đại học đáng giá nhất chính là những người bạn như thế! (+18 ${npcName(s.bestieId)}, +14 Mood, -45k)`;
+        }
+      },
+      {
+        text: 'Gọi điện động viên ấm áp rồi hẹn cuối tuần bù',
+        hint: 'Tiết kiệm sức lực & ví tiền',
+        resolve: s => {
+          if (s.bestieId) changeAff(s, s.bestieId, 8);
+          s.stats.mood += 6;
+          return `Bạn thân hiểu ý và cảm ơn vì bạn vẫn luôn lắng nghe. (+8 ${npcName(s.bestieId)}, +6 Mood)`;
+        }
+      }
+    ]
+  },
+  {
+    id: 'life_rainy_food', tag: 'life', tagLabel: '🍲 Đời sống',
+    title: 'Mất điện giữa đêm mùa nóng',
+    body: 'Cả khu đồng loạt tối om lúc 9h tối. Quạt tắt lịm, điện thoại còn 18% pin.',
+    choices: [
+      {
+        text: 'Rủ hàng xóm / bạn thân ra công viên hóng gió mua sữa đậu nành',
+        hint: 'Tạo kỷ niệm cực vui',
+        resolve: s => {
+          s.stats.money -= 30; s.stats.mood += 13; s.stats.charm += 5;
+          return 'Gió mát rượi, chuyện trên trời dưới đất cười nghiêng ngả. Về tới nơi thì đèn sáng lại rồi! (+13 Mood, +5 Uy tín, -30k)';
+        }
+      },
+      {
+        text: 'Cầm quạt giấy tự quạt, đọc nốt chương sách dưới đèn pin',
+        hint: 'Kỷ luật thép!',
+        resolve: s => {
+          s.stats.study += 8; s.stats.grit += 5; s.stats.hp -= 5;
+          return 'Không gì ngăn được tinh thần học tập của bạn! (+8 Học lực, +5 Bản lĩnh, -5 HP)';
+        }
+      }
+    ]
+  }
+];
+
+// ================= STATE =================
+let state = null;
+let currentTab = 'today';
+let shopFilter = 'all';
+let creatorSel = {
+  gender: 'nu',
+  color: COLORS[0],
+  schoolId: 'bk',
+  familyId: 'binhdan',
+  housingId: 'ktx',
+  traitId: 'huongngoai',
+  bestieId: 'khanhvy'
+};
+
+function escHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+function clamp(v, min = 0, max = 100) { return Math.max(min, Math.min(max, Math.round(v))); }
+function fmtMoney(k) {
+  // internal money unit = nghìn đồng (1 = 1.000đ)
+  const val = Math.round(k) * 1000;
+  return val.toLocaleString('vi-VN') + 'đ';
+}
+function calcGpa4(study) {
+  // maps 0..100 study to 1.0..4.0 nicely
+  return Math.min(4.0, Math.max(0.8, (study / 100) * 3.1 + 1.05)).toFixed(2);
+}
+function getNpc(s, id) { return s.npcs.find(n => n.id === id); }
+function npcName(id) {
+  const t = NPC_TEMPLATES.find(n => n.id === id);
+  return t ? t.name : 'bạn ấy';
+}
+function changeAff(s, id, delta) {
+  const n = getNpc(s, id);
+  if (!n) return;
+  n.aff = clamp(n.aff + delta, -50, 100);
+}
+function hasGear(s, id) { return s.gear.includes(id); }
+
+function getUnlockedEndings() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_ENDINGS) || '[]'); }
+  catch { return []; }
+}
+function saveUnlockedEnding(eObj) {
+  const list = getUnlockedEndings();
+  if (!list.find(x => x.id === eObj.id)) {
+    list.push({ id: eObj.id, title: eObj.title, icon: eObj.icon });
+    localStorage.setItem(STORAGE_ENDINGS, JSON.stringify(list));
+  }
+}
+
+function saveGame() {
+  if (!state) return;
+  try { localStorage.setItem(STORAGE_SAVE, JSON.stringify(state)); } catch {}
+}
+
+function showToast(msg, cls = '') {
+  const box = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast ' + cls;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
+}
+
+function addLog(text, type = '') {
+  const t = formatTurnLabel(state.turn);
+  state.logs.unshift({ time: t, text, type });
+  if (state.logs.length > 120) state.logs.pop();
+}
+
+function formatTurnLabel(turnIdx) {
+  // 0-indexed turn
+  const totalYears = state && state.totalTurns === 16 ? 2 : 4;
+  const year = Math.min(totalYears, Math.floor(turnIdx / 8) + 1);
+  const sem = (Math.floor(turnIdx / 4) % 2) + 1;
+  const phase = PHASES[turnIdx % 4];
+  return `Năm ${year} • HK${sem} • ${phase}`;
+}
+
+function showScreen(id) {
+  ['screen-title', 'screen-creator', 'screen-game', 'screen-ending'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ================= INIT TITLE & CREATOR =================
+function initApp() {
+  const hasSave = !!localStorage.getItem(STORAGE_SAVE);
+  document.getElementById('btn-continue').classList.toggle('hidden', !hasSave);
+  document.getElementById('gallery-count').textContent = getUnlockedEndings().length;
+  renderCreatorOptions();
+  updateCreatorPreview();
+}
+
+function showCreator() {
+  playSfx('click');
+  showScreen('screen-creator');
+}
+
+function continueGame() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SAVE);
+    if (!raw) return;
+    state = JSON.parse(raw);
+    if (state.finished) { localStorage.removeItem(STORAGE_SAVE); initApp(); return; }
+    playSfx('good');
+    showScreen('screen-game');
+    renderAll();
+  } catch (e) {
+    showToast('Không đọc được bản lưu cũ!', 'bad');
+  }
+}
+
+function renderCreatorOptions() {
+  // Gender
+  document.getElementById('gender-opts').innerHTML = GENDERS.map(g => `
+    <button class="opt-card ${creatorSel.gender === g.id ? 'selected' : ''}" onclick="setCreator('gender','${g.id}')">
+      <span class="opt-title">${g.emoji} ${g.label}</span>
+    </button>
+  `).join('');
+
+  // Swatches
+  document.getElementById('color-swatches').innerHTML = COLORS.map(c => `
+    <button class="swatch ${creatorSel.color === c ? 'selected' : ''}" style="background:${c}" onclick="setCreator('color','${c}')" title="Chọn màu"></button>
+  `).join('');
+
+  // Schools
+  document.getElementById('school-opts').innerHTML = SCHOOLS.map(sc => `
+    <button class="opt-card ${creatorSel.schoolId === sc.id ? 'selected' : ''}" onclick="setCreator('schoolId','${sc.id}')">
+      <span class="opt-title">${sc.name}</span>
+      <span class="opt-desc">${sc.desc}</span>
+      <span class="opt-bonus">${sc.bonusText}</span>
+    </button>
+  `).join('');
+  document.getElementById('inp-custom-school').classList.toggle('hidden', creatorSel.schoolId !== 'custom');
+
+  // Majors dropdown
+  const sc = SCHOOLS.find(s => s.id === creatorSel.schoolId);
+  const majorEl = document.getElementById('inp-major');
+  majorEl.innerHTML = sc.majors.map(m => `<option value="${m}">${m}</option>`).join('');
+  onMajorChange();
+
+  // Families
+  document.getElementById('family-opts').innerHTML = FAMILIES.map(f => `
+    <button class="opt-card ${creatorSel.familyId === f.id ? 'selected' : ''}" onclick="setCreator('familyId','${f.id}')">
+      <span class="opt-title">${f.name}</span>
+      <span class="opt-desc">${f.desc}</span>
+      <span class="opt-bonus">${f.bonusText}</span>
+    </button>
+  `).join('');
+
+  // Housing
+  document.getElementById('housing-opts').innerHTML = HOUSINGS.map(h => `
+    <button class="opt-card ${creatorSel.housingId === h.id ? 'selected' : ''}" onclick="setCreator('housingId','${h.id}')">
+      <span class="opt-title">${h.name}</span>
+      <span class="opt-desc">${h.desc}</span>
+    </button>
+  `).join('');
+
+  // Traits
+  document.getElementById('trait-opts').innerHTML = TRAITS.map(t => `
+    <button class="opt-card ${creatorSel.traitId === t.id ? 'selected' : ''}" onclick="setCreator('traitId','${t.id}')">
+      <span class="opt-title">${t.name}</span>
+      <span class="opt-desc">${t.desc}</span>
+    </button>
+  `).join('');
+
+  // Besties (first 4 positive peers)
+  const besties = NPC_TEMPLATES.slice(0, 4);
+  document.getElementById('bestie-opts').innerHTML = besties.map(b => `
+    <button class="opt-card ${creatorSel.bestieId === b.id ? 'selected' : ''}" onclick="setCreator('bestieId','${b.id}')">
+      <span class="opt-title">${b.emoji} ${b.name}</span>
+      <span class="opt-desc">${b.role}</span>
+    </button>
+  `).join('');
+}
+
+function setCreator(key, val) {
+  playSfx('click');
+  creatorSel[key] = val;
+  renderCreatorOptions();
+  updateCreatorPreview();
+}
+
+function onMajorChange() {
+  const val = document.getElementById('inp-major').value;
+  document.getElementById('inp-custom-major').classList.toggle('hidden', val !== 'Tự nhập ngành khác...');
+  updateCreatorPreview();
+}
+
+function getSelectedSchoolMajor() {
+  const sc = SCHOOLS.find(s => s.id === creatorSel.schoolId);
+  const sName = creatorSel.schoolId === 'custom'
+    ? (document.getElementById('inp-custom-school').value.trim() || 'ĐH Tự Do')
+    : sc.name;
+  const mVal = document.getElementById('inp-major').value;
+  const mName = mVal === 'Tự nhập ngành khác...'
+    ? (document.getElementById('inp-custom-major').value.trim() || 'Ngành Tổng hợp')
+    : mVal;
+  return { sName, mName, sc };
+}
+
+function updateCreatorPreview() {
+  const name = document.getElementById('inp-name').value.trim() || 'Tân Sinh Viên';
+  const age = document.getElementById('inp-age').value;
+  const g = GENDERS.find(x => x.id === creatorSel.gender);
+  const fam = FAMILIES.find(x => x.id === creatorSel.familyId);
+  const house = HOUSINGS.find(x => x.id === creatorSel.housingId);
+  const tr = TRAITS.find(x => x.id === creatorSel.traitId);
+  const bestie = NPC_TEMPLATES.find(x => x.id === creatorSel.bestieId);
+  const { sName, mName } = getSelectedSchoolMajor();
+
+  const av = document.getElementById('prev-avatar');
+  av.textContent = g.emoji;
+  av.style.borderColor = creatorSel.color;
+  document.getElementById('prev-name').textContent = `${name} (${age} tuổi)`;
+  document.getElementById('prev-school').textContent = `${sName} • ${mName}`;
+  document.getElementById('prev-tags').innerHTML = `
+    <span class="chip amber">🏠 ${fam.name}</span>
+    <span class="chip sky">🛏️ ${house.name}</span>
+    <span class="chip plum">✨ ${tr.name}</span>
+    <span class="chip sage">🤝 Bạn thân: ${bestie.name}</span>
+  `;
+}
+
+function randomizeProfile() {
+  playSfx('click');
+  document.getElementById('inp-name').value = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+  creatorSel.gender = GENDERS[Math.floor(Math.random() * GENDERS.length)].id;
+  creatorSel.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+  const scs = SCHOOLS.filter(s => s.id !== 'custom');
+  creatorSel.schoolId = scs[Math.floor(Math.random() * scs.length)].id;
+  creatorSel.familyId = FAMILIES[Math.floor(Math.random() * FAMILIES.length)].id;
+  creatorSel.housingId = HOUSINGS[Math.floor(Math.random() * HOUSINGS.length)].id;
+  creatorSel.traitId = TRAITS[Math.floor(Math.random() * TRAITS.length)].id;
+  creatorSel.bestieId = NPC_TEMPLATES[Math.floor(Math.random() * 4)].id;
+  renderCreatorOptions();
+  updateCreatorPreview();
+}
+
+// ================= START GAME =================
+function startNewGame() {
+  playSfx('good');
+  const name = document.getElementById('inp-name').value.trim() || 'Tân Sinh Viên';
+  const age = parseInt(document.getElementById('inp-age').value, 10) || 18;
+  const totalTurns = parseInt(document.getElementById('inp-duration').value, 10) || 32;
+  const g = GENDERS.find(x => x.id === creatorSel.gender);
+  const fam = FAMILIES.find(x => x.id === creatorSel.familyId);
+  const house = HOUSINGS.find(x => x.id === creatorSel.housingId);
+  const tr = TRAITS.find(x => x.id === creatorSel.traitId);
+  const { sName, mName, sc } = getSelectedSchoolMajor();
+
+  // Base stats
+  const stats = {
+    hp: 82,
+    mood: 74,
+    study: 36,
+    charm: 30,
+    grit: 30,
+    reputation: 50,
+    money: fam.startMoney
+  };
+
+  // Apply bonuses
+  [sc.stats, fam.stats, house.stats, tr.stats].forEach(b => {
+    if (!b) return;
+    Object.keys(b).forEach(k => { stats[k] = (stats[k] || 0) + b[k]; });
+  });
+  stats.hp = clamp(stats.hp);
+  stats.mood = clamp(stats.mood);
+  stats.study = clamp(stats.study);
+  stats.charm = clamp(stats.charm);
+  stats.grit = clamp(stats.grit);
+  stats.reputation = clamp(stats.reputation);
+
+  const npcs = NPC_TEMPLATES.map(n => ({
+    ...n,
+    aff: n.id === creatorSel.bestieId ? 52 : n.startAff,
+    met: true,
+    interactedThisTurn: false
+  }));
+
+  state = {
+    profile: {
+      name, age, gender: g.id, emoji: g.emoji, color: creatorSel.color,
+      schoolId: creatorSel.schoolId, schoolName: sName, major: mName,
+      familyId: fam.id, familyName: fam.name, allowance: fam.allowance,
+      housingId: house.id, housingName: house.name, rent: house.rent,
+      traitId: tr.id, traitName: tr.name
+    },
+    stats,
+    turn: 0,
+    totalTurns,
+    ap: 3,
+    maxAp: 3,
+    npcs,
+    bestieId: creatorSel.bestieId,
+    loverId: null,
+    bag: { mitom: 2, gift_tradao: 1 },
+    gear: [],
+    usedEvents: [],
+    logs: [],
+    flags: {
+      clapbacks: 0,
+      scholarships: 0,
+      awards: 0,
+      intern: false,
+      dated: false,
+      clubs: 0,
+      lowGpaWarnings: 0,
+      partTimeCount: 0,
+      totalEarned: 0
+    },
+    settings: { sound: true },
+    finished: false
+  };
+
+  addLog(`Chào mừng ${name} nhập học ${sName} (ngành ${mName})! Gia cảnh: ${fam.name}, ở ${house.name}.`, 'good');
+  addLog(`${npcName(state.bestieId)} vẫy tay từ cổng trường: "Ê! Đi nhận phòng học chung với tao nè!"`, 'love');
+
+  saveGame();
+  showScreen('screen-game');
+  switchTab('today');
+  renderAll();
+}
+
+// ================= RENDERING =================
+function renderAll() {
+  if (!state) return;
+  renderHud();
+  renderToday();
+  renderNpcs();
+  renderBag();
+  renderShop();
+  renderJournal();
+}
+
+function renderHud() {
+  const p = state.profile;
+  const av = document.getElementById('hud-avatar');
+  av.textContent = p.emoji;
+  av.style.borderColor = p.color;
+  document.getElementById('hud-name').textContent = `${p.name} • ${p.age + Math.floor(state.turn / 8)} tuổi`;
+  document.getElementById('hud-school').textContent = `${p.schoolName} • ${p.major}`;
+  document.getElementById('hud-time').textContent = formatTurnLabel(state.turn);
+  document.getElementById('hud-ap').textContent = `⚡ ${state.ap}/${state.maxAp} AP`;
+  document.getElementById('btn-sound').textContent = state.settings.sound ? '🔊' : '🔇';
+
+  const pct = Math.min(100, Math.round(((state.turn) / state.totalTurns) * 100));
+  document.getElementById('hud-progress').style.width = Math.max(3, pct) + '%';
+
+  const s = state.stats;
+  const defs = [
+    { icon: '❤️', label: 'HP', val: s.hp, max: 100, color: s.hp < 25 ? '#c43f3f' : '#d4623e' },
+    { icon: '😊', label: 'Mood', val: s.mood, max: 100, color: '#c9587a' },
+    { icon: '📚', label: `GPA ${calcGpa4(s.study)}`, val: s.study, max: 100, color: '#3f7a5c' },
+    { icon: '✨', label: 'Uy tín', val: s.charm, max: 100, color: '#3d75a8' },
+    { icon: '🔥', label: 'Bản lĩnh', val: s.grit, max: 100, color: '#734d7a' },
+    { icon: '💰', label: 'Ví tiền', valText: fmtMoney(s.money), val: Math.min(100, s.money / 25), color: '#c98617' }
+  ];
+  document.getElementById('hud-stats').innerHTML = defs.map(d => `
+    <div class="stat-pill">
+      <div class="stat-pill-top">
+        <span>${d.icon} ${d.label}</span>
+        <span>${d.valText !== undefined ? d.valText : d.val}</span>
+      </div>
+      <div class="stat-bar"><span style="width:${clamp(d.val)}%; background:${d.color};"></span></div>
+    </div>
+  `).join('');
+
+  const bagCount = Object.values(state.bag).reduce((a, b) => a + b, 0);
+  document.getElementById('badge-bag').textContent = bagCount;
+  document.getElementById('badge-npcs').textContent = state.npcs.length;
+  document.getElementById('shop-money').textContent = fmtMoney(s.money);
+}
+
+function renderToday() {
+  const pm = PHASE_META[state.turn % 4];
+  const banner = document.getElementById('scene-banner');
+  banner.className = 'scene-banner ' + pm.cls;
+  document.getElementById('scene-title').textContent = `${pm.title} (${formatTurnLabel(state.turn)})`;
+  document.getElementById('scene-desc').textContent = state.ap > 0
+    ? `${pm.desc} (Còn ${state.ap} AP)`
+    : 'Hết điểm hành động rồi — bấm "Sang chặng tiếp theo" để đón sự kiện mới!';
+  document.getElementById('scene-emoji').textContent = pm.emoji;
+
+  const hasLaptop = hasGear(state, 'laptop');
+  const actions = [
+    {
+      id: 'study', name: '📚 Lên giảng đường / Ôn bài', ap: 1,
+      eff: `+${state.profile.traitId === 'motsach' ? 11 : 8} Học lực, -6 HP, -4 Mood`,
+      run: s => {
+        const gain = s.profile.traitId === 'motsach' ? 11 : 8;
+        s.stats.study = clamp(s.stats.study + gain);
+        s.stats.hp = clamp(s.stats.hp - 6);
+        s.stats.mood = clamp(s.stats.mood - 4);
+        addLog(`Chăm chỉ ngồi thư viện ghi chép đầy 3 trang vở. (+${gain} Học lực, -6 HP, -4 Mood)`, 'good');
+        playSfx('good');
+      }
+    },
+    {
+      id: 'project', name: '🧩 Làm bài nhóm / Đồ án', ap: 1,
+      eff: '+6 Học lực, +5 Bản lĩnh, -8 HP',
+      run: s => {
+        s.stats.study = clamp(s.stats.study + 6);
+        s.stats.grit = clamp(s.stats.grit + 5);
+        s.stats.hp = clamp(s.stats.hp - 8);
+        addLog('Họp nhóm căng thẳng sửa từng slide, nhưng xong sớm thấy sướng gì đâu! (+6 Học lực, +5 Bản lĩnh, -8 HP)', 'good');
+        playSfx('click');
+      }
+    },
+    {
+      id: 'job_cafe', name: '☕ Làm thêm quán cafe', ap: 1,
+      eff: `+${s.profile.traitId === 'caytien' ? 320 : 250}k, -10 HP, +3 Uy tín`,
+      run: s => {
+        const pay = s.profile.traitId === 'caytien' ? 320 : 250;
+        s.stats.money += pay;
+        s.stats.hp = clamp(s.stats.hp - 10);
+        s.stats.mood = clamp(s.stats.mood - 3);
+        s.stats.charm = clamp(s.stats.charm + 3);
+        s.flags.partTimeCount++;
+        s.flags.totalEarned += pay;
+        addLog(`Đứng quầy pha chế suốt buổi tối, được khách khen cười tươi! (+${fmtMoney(pay)}, -10 HP, +3 Uy tín)`, 'money');
+        playSfx('good');
+      }
+    },
+    {
+      id: 'job_tutor', name: hasLaptop ? '💻 Freelance / Dạy kèm online' : '📝 Gia sư cho học sinh', ap: 1,
+      eff: hasLaptop ? '+480k, +4 Học lực, -11 HP' : 'Cần Học lực ≥ 40 • +360k, -9 HP',
+      disabled: !hasLaptop && state.stats.study < 40,
+      run: s => {
+        const pay = hasLaptop ? 480 : 360;
+        s.stats.money += pay;
+        s.stats.study = clamp(s.stats.study + (hasLaptop ? 4 : 2));
+        s.stats.hp = clamp(s.stats.hp - (hasLaptop ? 11 : 9));
+        s.flags.partTimeCount++;
+        s.flags.totalEarned += pay;
+        addLog(`${hasLaptop ? 'Nhận job freelance trên laptop cày vù vù' : 'Đi dạy kèm cho em học sinh chăm ngoan'}! (+${fmtMoney(pay)})`, 'money');
+        playSfx('good');
+      }
+    },
+    {
+      id: 'club', name: '🎭 Sinh hoạt CLB / Kết giao', ap: 1,
+      eff: '+8 Uy tín, +8 Mood, +tình cảm NPC',
+      run: s => {
+        s.stats.charm = clamp(s.stats.charm + (s.profile.traitId === 'huongngoai' ? 11 : 8));
+        s.stats.mood = clamp(s.stats.mood + 8);
+        s.stats.hp = clamp(s.stats.hp - 4);
+        s.flags.clubs++;
+        const pool = s.npcs.filter(n => !n.isRival);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        changeAff(s, pick.id, 8);
+        addLog(`Buổi sinh hoạt CLB rộn ràng tiếng cười, nói chuyện cực hợp với ${pick.name}! (+8 Uy tín, +8 ${pick.name})`, 'love');
+        playSfx('good');
+      }
+    },
+    {
+      id: 'rest', name: '🛏️ Ngủ bù & Xả stress', ap: 1,
+      eff: '+20 HP, +14 Mood',
+      run: s => {
+        s.stats.hp = clamp(s.stats.hp + 20);
+        s.stats.mood = clamp(s.stats.mood + 14);
+        addLog('Tắt báo thức ngủ một giấc sâu rồi đi dạo công viên hóng gió. Đời nhẹ nhõm hẳn! (+20 HP, +14 Mood)', 'good');
+        playSfx('good');
+      }
+    },
+    {
+      id: 'debates', name: '🗣️ Luyện kỹ năng phản biện', ap: 1,
+      eff: '+8 Bản lĩnh, +4 Uy tín, -5 HP',
+      run: s => {
+        s.stats.grit = clamp(s.stats.grit + 8);
+        s.stats.charm = clamp(s.stats.charm + 4);
+        s.stats.hp = clamp(s.stats.hp - 5);
+        addLog('Tập lập luận trước gương & thảo luận cùng nhóm phản biện. Đụng ai xấu tính giờ cũng chấp hết! (+8 Bản lĩnh, +4 Uy tín)', 'drama');
+        playSfx('click');
+      }
+    },
+    {
+      id: 'call_home', name: '☎️ Gọi điện về nhà', ap: 1,
+      eff: '+12 Mood, +HP (có thể được tiếp tế!)',
+      run: s => {
+        s.stats.mood = clamp(s.stats.mood + 12);
+        s.stats.hp = clamp(s.stats.hp + 8);
+        if (Math.random() < 0.45) {
+          const aid = s.profile.familyId === 'khagia' ? 400 : 200;
+          s.stats.money += aid;
+          addLog(`Mẹ hỏi ăn uống ra sao rồi bất ngờ chuyển thêm ${fmtMoney(aid)} "để con ăn ngon xíu". (+${fmtMoney(aid)}, +12 Mood)`, 'money');
+        } else {
+          addLog('Nghe bố mẹ kể chuyện ở nhà với con mèo ngủ trên ghế, tự nhiên hết buồn hẳn! (+12 Mood, +8 HP)', 'good');
+        }
+        playSfx('good');
+      }
+    }
+  ];
+
+  document.getElementById('action-list').innerHTML = actions.map(a => `
+    <button class="action-btn" ${state.ap < a.ap || a.disabled ? 'disabled' : ''} onclick="doAction('${a.id}')">
+      <div class="action-head">
+        <span class="action-name">${a.name}</span>
+        <span class="action-ap">-${a.ap} AP</span>
+      </div>
+      <div class="action-effect">${a.eff}</div>
+    </button>
+  `).join('');
+  window._currentActions = actions;
+
+  document.getElementById('turn-hint').textContent = state.ap === 0
+    ? 'Đã sẵn sàng! Bấm nút bên cạnh để qua chặng & mở sự kiện.'
+    : `Còn ${state.ap} AP chưa dùng (có thể qua chặng luôn nếu muốn).`;
+
+  // Status chip
+  const chip = document.getElementById('status-chip');
+  if (state.stats.hp < 28) { chip.className = 'chip rose'; chip.textContent = '⚠️ Rất mệt!'; }
+  else if (state.stats.mood < 30) { chip.className = 'chip plum'; chip.textContent = '🌧️ Hơi căng thẳng'; }
+  else if (state.loverId) { chip.className = 'chip rose'; chip.textContent = `💖 Đang yêu ${npcName(state.loverId)}`; }
+  else { chip.className = 'chip sage'; chip.textContent = '✨ Ổn định'; }
+
+  // Logs
+  document.getElementById('log-feed').innerHTML = state.logs.slice(0, 12).map(l => `
+    <div class="log-entry ${l.type}">
+      <div class="log-time">${l.time}</div>
+      <div>${l.text}</div>
+    </div>
+  `).join('') || '<div class="small-note">Chưa có diễn biến nào.</div>';
+}
+
+function doAction(id) {
+  const act = (window._currentActions || []).find(a => a.id === id);
+  if (!act || state.ap < act.ap || act.disabled || state.finished) return;
+  state.ap -= act.ap;
+  act.run(state);
+  if (checkInstantFail()) return;
+  saveGame();
+  renderAll();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['today', 'npcs', 'bag', 'shop', 'journal'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'shop') renderShop();
+  if (tab === 'bag') renderBag();
+  if (tab === 'npcs') renderNpcs();
+  if (tab === 'journal') renderJournal();
+}
+
+function getRelLabel(n) {
+  if (state.loverId === n.id) return { text: '💖 Người yêu', color: 'var(--rose)' };
+  if (state.bestieId === n.id) return { text: '🤝 Bạn thân', color: 'var(--sage)' };
+  if (n.aff < 0) return { text: '😒 Không ưa / Đối thủ', color: 'var(--plum)' };
+  if (n.aff >= 75) return { text: '💘 Rất thích bạn', color: 'var(--rose)' };
+  if (n.aff >= 50) return { text: '😊 Thân thiết', color: 'var(--sage)' };
+  if (n.aff >= 25) return { text: '🙂 Bạn bè', color: 'var(--sky)' };
+  return { text: '👋 Quen biết', color: 'var(--ink-muted)' };
+}
+
+function renderNpcs() {
+  const bestie = getNpc(state, state.bestieId);
+  const lover = state.loverId ? getNpc(state, state.loverId) : null;
+  document.getElementById('npc-summary-chip').textContent =
+    `Bạn thân: ${bestie ? bestie.name : 'Chưa chọn'} • Người yêu: ${lover ? lover.name : 'Chưa có'}`;
+
+  document.getElementById('npc-grid').innerHTML = state.npcs.map(n => {
+    const rel = getRelLabel(n);
+    const barPct = clamp((n.aff + 50) / 1.5);
+    const cls = state.loverId === n.id ? 'lover' : (state.bestieId === n.id ? 'bestie' : (n.isRival && n.aff < 25 ? 'rival' : ''));
+    const favItem = ITEMS.find(i => i.id === n.favGift);
+    return `
+      <div class="npc-card ${cls}">
+        <div class="npc-top">
+          <div class="avatar-circle avatar-sm" style="border-color:${n.color};">${n.emoji}</div>
+          <div style="flex:1; min-width:0;">
+            <div class="npc-name">${n.name}</div>
+            <div class="npc-role">${n.role}</div>
+            <div style="font-size:0.74rem; font-weight:700; color:${rel.color}; margin-top:2px;">${rel.text} (${n.aff})</div>
+          </div>
+        </div>
+        <div class="aff-bar"><span style="width:${barPct}%; background:${rel.color};"></span></div>
+        <div class="npc-bio">${n.bio}</div>
+        <div class="small-note">Gu quà: ${favItem ? favItem.icon + ' ' + favItem.name : 'Đồ dễ thương'}</div>
+        <div class="npc-actions">
+          <button class="btn btn-soft btn-sm" ${state.ap < 1 ? 'disabled' : ''} onclick="npcTalk('${n.id}')">💬 Nói chuyện (1 AP)</button>
+          <button class="btn btn-soft btn-sm" onclick="openGiftModal('${n.id}')">🎁 Tặng quà</button>
+          ${n.isRival && n.aff < 40 ? `<button class="btn btn-plum btn-sm" ${state.ap < 1 ? 'disabled' : ''} onclick="npcConfront('${n.id}')">⚔️ Đối chất</button>` : ''}
+          ${n.romanceable && state.loverId !== n.id && n.aff >= 70 ? `<button class="btn btn-rose btn-sm" onclick="npcConfess('${n.id}')">💖 Tỏ tình</button>` : ''}
+          ${!n.isRival && state.bestieId !== n.id && n.id !== 'cohuong' && n.aff >= 45 ? `<button class="btn btn-sage btn-sm" onclick="setBestie('${n.id}')">🤝 Chọn bạn thân</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function npcTalk(id) {
+  if (state.ap < 1) return;
+  const n = getNpc(state, id);
+  state.ap -= 1;
+  if (n.isRival && n.aff < 10) {
+    changeAff(state, id, 6);
+    state.stats.grit = clamp(state.stats.grit + 3);
+    addLog(`Nói chuyện thẳng thắn với ${n.name}, bớt căng hơn dự kiến (+6 thiện cảm, +3 Bản lĩnh).`, 'drama');
+    showToast(`${n.name}: "Cũng không khó ưa lắm..."`, 'drama');
+  } else {
+    const gain = state.profile.traitId === 'huongngoai' ? 14 : 11;
+    changeAff(state, id, gain);
+    state.stats.mood = clamp(state.stats.mood + 7);
+    if (id === 'cohuong') state.stats.study = clamp(state.stats.study + 4);
+    addLog(`Trò chuyện vui vẻ cùng ${n.name}. (+${gain} tình cảm, +7 Mood${id === 'cohuong' ? ', +4 Học lực' : ''})`, 'love');
+    showToast(`Tình cảm với ${n.name} +${gain}!`, 'good');
+  }
+  playSfx('good');
+  saveGame();
+  renderAll();
+}
+
+function npcConfront(id) {
+  if (state.ap < 1) return;
+  const n = getNpc(state, id);
+  state.ap -= 1;
+  if (state.stats.grit >= 38 || state.stats.charm >= 42) {
+    state.stats.mood = clamp(state.stats.mood + 10);
+    state.stats.reputation = clamp(state.stats.reputation + 8);
+    state.stats.grit = clamp(state.stats.grit + 6);
+    state.flags.clapbacks++;
+    changeAff(state, id, -10);
+    addLog(`Bạn đối chất rành mạch làm ${n.name} cứng họng, hết dám coi thường bạn! (+8 Thanh danh, +6 Bản lĩnh, +10 Mood)`, 'drama');
+    showToast(`Phản dame ${n.name} thành công!`, 'drama');
+    playSfx('drama');
+  } else {
+    state.stats.mood = clamp(state.stats.mood - 6);
+    state.stats.grit = clamp(state.stats.grit + 4);
+    addLog(`${n.name} nói lấn át quá nên bạn chưa thắng nổi... Cần luyện thêm Bản lĩnh/Uy tín! (+4 Bản lĩnh, -6 Mood)`, 'bad');
+    showToast('Chưa đủ bản lĩnh để áp đảo!', 'bad');
+    playSfx('bad');
+  }
+  saveGame();
+  renderAll();
+}
+
+function setBestie(id) {
+  state.bestieId = id;
+  addLog(`Bạn và ${npcName(id)} chính thức trở thành đôi bạn thân dính như sam!`, 'good');
+  showToast(`Bạn thân mới: ${npcName(id)} 🤝`, 'good');
+  playSfx('love');
+  saveGame();
+  renderAll();
+}
+
+function npcConfess(id) {
+  const n = getNpc(state, id);
+  if (!n || n.aff < 70) return;
+  openModal({
+    tag: 'love', tagLabel: '💖 Lời tỏ tình',
+    title: `Tỏ tình với ${n.name}`,
+    body: `Bạn đứng trước ${n.name} trong ánh hoàng hôn sân trường. Tim đập thình thịch: "Tớ thích cậu thật lòng... làm người yêu tớ nhé?"`,
+    choices: [
+      {
+        text: 'Đợi câu trả lời...',
+        run: () => {
+          closeModal();
+          if (n.aff >= 72 || state.stats.charm >= 45) {
+            state.loverId = id;
+            state.flags.dated = true;
+            n.aff = clamp(n.aff + 15);
+            state.stats.mood = clamp(state.stats.mood + 20);
+            addLog(`${n.name} đỏ mặt gật đầu! Hai bạn chính thức hẹn hò 💖`, 'love');
+            showToast(`Chúc mừng cặp đôi mới với ${n.name}! 💖`, 'love');
+            playSfx('love');
+          } else {
+            state.stats.mood = clamp(state.stats.mood - 10);
+            addLog(`${n.name} cười ngại ngùng bảo muốn làm bạn thêm một thời gian nữa...`, 'bad');
+            showToast('Chưa đồng ý rồi, cố thêm chút nữa nhé!', 'bad');
+            playSfx('bad');
+          }
+          saveGame();
+          renderAll();
+        }
+      }
+    ]
+  });
+}
+
+function openGiftModal(npcId) {
+  const n = getNpc(state, npcId);
+  const ownedGifts = ITEMS.filter(i => (i.gift || i.id === 'trasua') && (state.bag[i.id] || 0) > 0);
+  if (!ownedGifts.length) {
+    showToast('Trong túi chưa có quà! Ghé Cửa hàng mua nhé.', 'bad');
+    return;
+  }
+  openModal({
+    tag: 'love', tagLabel: '🎁 Tặng quà',
+    title: `Chọn quà tặng ${n.name}`,
+    body: `Món quà ${n.name} thích nhất sẽ nhân đôi điểm thiện cảm!`,
+    choices: ownedGifts.map(it => ({
+      text: `${it.icon} ${it.name} (còn ${state.bag[it.id]})`,
+      hint: it.id === n.favGift ? '⭐ Đúng gu tuyệt đối!' : (it.id === n.giftLike ? '✨ Rất hợp!' : 'Quà dễ thương'),
+      run: () => {
+        state.bag[it.id] -= 1;
+        if (state.bag[it.id] <= 0) delete state.bag[it.id];
+        let bonus = 10;
+        let msg = `${n.name} cảm ơn món quà ${it.name}.`;
+        if (it.id === n.favGift) { bonus = 24; msg = `${n.name} sáng mắt lên: "Sao cậu biết mình mê món này vậy?!"`; }
+        else if (it.id === n.giftLike) { bonus = 16; msg = `${n.name} cười tít mắt khen bạn tinh tế quá trời!`; }
+        changeAff(state, npcId, bonus);
+        state.stats.mood = clamp(state.stats.mood + 6);
+        addLog(`Tặng ${it.name} cho ${n.name}. ${msg} (+${bonus} tình cảm)`, 'love');
+        showToast(`+${bonus} tình cảm với ${n.name}!`, 'love');
+        playSfx('love');
+        closeModal();
+        saveGame();
+        renderAll();
+      }
+    })).concat([{ text: 'Để lúc khác', run: () => closeModal() }])
+  });
+}
+
+function renderBag() {
+  const gearList = state.gear.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
+  const bagEntries = Object.entries(state.bag).map(([id, qty]) => ({ item: ITEMS.find(i => i.id === id), qty })).filter(x => x.item && x.qty > 0);
+
+  let html = '';
+  html += `<div class="card" style="margin-bottom:12px;">
+    <h4 style="margin:0 0 8px;">🧰 Trang bị đang có (tự cộng buff mỗi đầu chặng)</h4>
+    ${gearList.length ? `<div class="item-grid">${gearList.map(it => `
+      <div class="item-card" style="background:var(--sage-soft); border-color:#b5d4c2;">
+        <div class="item-top"><div class="item-icon">${it.icon}</div><div><div class="item-name">${it.name}</div><span class="chip sage" style="padding:2px 7px; font-size:0.68rem;">Đang dùng</span></div></div>
+        <div class="item-desc">${it.desc}</div>
+      </div>`).join('')}</div>` : '<div class="small-note">Chưa có trang bị nào. Mua Sổ tay, Laptop hoặc Tai nghe ở Cửa hàng nhé!</div>'}
+  </div>`;
+
+  html += `<div class="card">
+    <h4 style="margin:0 0 8px;">🎒 Đồ tiêu hao &amp; Quà tặng</h4>
+    ${bagEntries.length ? `<div class="item-grid">${bagEntries.map(({ item, qty }) => `
+      <div class="item-card">
+        <div class="item-top"><div class="item-icon">${item.icon}</div><div><div class="item-name">${item.name}</div><div class="small-note">Số lượng: <strong>${qty}</strong></div></div></div>
+        <div class="item-desc">${item.desc}</div>
+        ${item.cat === 'consumable' ? `<button class="btn btn-primary btn-sm" onclick="useItem('${item.id}')">✨ Dùng ngay</button>` : `<span class="small-note">Vào tab Mọi người để tặng quà</span>`}
+      </div>`).join('')}</div>` : '<div class="small-note">Túi đang trống trơn! Ghé Cửa hàng sắm vài món nhé.</div>'}
+  </div>`;
+
+  document.getElementById('bag-content').innerHTML = html;
+}
+
+function useItem(id) {
+  const it = ITEMS.find(i => i.id === id);
+  if (!it || !state.bag[id]) return;
+  state.bag[id] -= 1;
+  if (state.bag[id] <= 0) delete state.bag[id];
+  if (it.effect) {
+    Object.entries(it.effect).forEach(([k, v]) => {
+      if (k === 'ap') state.ap += v;
+      else if (k === 'money') state.stats.money += v;
+      else state.stats[k] = clamp(state.stats[k] + v);
+    });
+  }
+  addLog(`Đã dùng ${it.icon} ${it.name}!`, 'good');
+  showToast(`Đã dùng ${it.name}!`, 'good');
+  playSfx('good');
+  if (checkInstantFail()) return;
+  saveGame();
+  renderAll();
+}
+
+function renderShop() {
+  const filters = [
+    { id: 'all', label: 'Tất cả' },
+    { id: 'consumable', label: 'Đồ ăn/dùng' },
+    { id: 'gear', label: 'Trang bị' },
+    { id: 'gift', label: 'Quà tặng' }
+  ];
+  document.getElementById('shop-filters').innerHTML = filters.map(f => `
+    <button class="btn ${shopFilter === f.id ? 'btn-primary' : 'btn-soft'} btn-sm" onclick="setShopFilter('${f.id}')">${f.label}</button>
+  `).join('');
+
+  const list = shopFilter === 'all' ? ITEMS : ITEMS.filter(i => i.cat === shopFilter);
+  document.getElementById('shop-grid').innerHTML = list.map(it => {
+    const ownedGear = it.cat === 'gear' && hasGear(state, it.id);
+    const cantAfford = state.stats.money < it.price;
+    return `
+      <div class="item-card">
+        <div class="item-top">
+          <div class="item-icon">${it.icon}</div>
+          <div>
+            <div class="item-name">${it.name}</div>
+            <div class="item-price">${fmtMoney(it.price)}</div>
+          </div>
+        </div>
+        <div class="item-desc">${it.desc}</div>
+        <button class="btn ${ownedGear ? 'btn-soft' : 'btn-sage'} btn-sm" ${ownedGear || cantAfford ? 'disabled' : ''} onclick="buyItem('${it.id}')">
+          ${ownedGear ? '✅ Đã sở hữu' : (cantAfford ? 'Chưa đủ tiền' : '🛒 Mua ngay')}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function setShopFilter(f) { shopFilter = f; renderShop(); }
+
+function buyItem(id) {
+  const it = ITEMS.find(i => i.id === id);
+  if (!it || state.stats.money < it.price) return;
+  if (it.cat === 'gear' && hasGear(state, id)) return;
+  state.stats.money -= it.price;
+  if (it.cat === 'gear') state.gear.push(id);
+  else state.bag[id] = (state.bag[id] || 0) + 1;
+  addLog(`Mua ${it.icon} ${it.name} (-${fmtMoney(it.price)}).`, 'money');
+  showToast(`Đã mua ${it.name}!`, 'good');
+  playSfx('good');
+  saveGame();
+  renderAll();
+}
+
+function renderJournal() {
+  const p = state.profile;
+  const s = state.stats;
+  document.getElementById('journal-profile').innerHTML = `
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-size:0.86rem;">
+      <div><strong>Họ tên:</strong> ${p.name}</div>
+      <div><strong>Trường:</strong> ${p.schoolName}</div>
+      <div><strong>Ngành:</strong> ${p.major}</div>
+      <div><strong>Gia cảnh:</strong> ${p.familyName}</div>
+      <div><strong>Nơi ở:</strong> ${p.housingName}</div>
+      <div><strong>Tính cách:</strong> ${p.traitName}</div>
+      <div><strong>GPA dự kiến:</strong> ${calcGpa4(s.study)} / 4.0</div>
+      <div><strong>Thanh danh:</strong> ${s.reputation} / 100</div>
+      <div><strong>Bạn thân:</strong> ${npcName(state.bestieId)}</div>
+      <div><strong>Người yêu:</strong> ${state.loverId ? npcName(state.loverId) : 'Độc thân vui tính'}</div>
+    </div>
+  `;
+
+  const badges = [];
+  if (state.flags.clapbacks > 0) badges.push(`⚔️ Thắng đối đáp: ${state.flags.clapbacks}`);
+  if (state.flags.scholarships > 0) badges.push(`🎓 Học bổng: ${state.flags.scholarships}`);
+  if (state.flags.awards > 0) badges.push(`🏆 Giải thưởng: ${state.flags.awards}`);
+  if (state.flags.intern) badges.push(`💼 Đã đi thực tập`);
+  if (state.flags.dated) badges.push(`💖 Từng hẹn hò`);
+  if (state.flags.partTimeCount > 0) badges.push(`☕ Ca làm thêm: ${state.flags.partTimeCount}`);
+  if (state.flags.clubs > 0) badges.push(`🎭 Hoạt động CLB: ${state.flags.clubs}`);
+  if (state.gear.length > 0) badges.push(`🧰 Trang bị: ${state.gear.length}`);
+
+  document.getElementById('journal-flags').innerHTML = badges.length
+    ? badges.map(b => `<span class="chip amber">${b}</span>`).join('')
+    : '<span class="small-note">Chưa có dấu ấn nào nổi bật — tiếp tục khám phá nhé!</span>';
+
+  document.getElementById('journal-full-log').innerHTML = state.logs.map(l => `
+    <div class="log-entry ${l.type}">
+      <div class="log-time">${l.time}</div>
+      <div>${l.text}</div>
+    </div>
+  `).join('');
+}
+
+// ================= TURN FLOW & EVENTS =================
+function advanceTurn() {
+  if (state.finished) return;
+  playSfx('click');
+
+  // Check if reached end of timeline
+  if (state.turn >= state.totalTurns - 1) {
+    finishGame('graduated');
+    return;
+  }
+
+  // Passive gear effects & semester settlement
+  state.turn += 1;
+  state.ap = state.maxAp;
+
+  // Apply gear
+  state.gear.forEach(gid => {
+    const it = ITEMS.find(i => i.id === gid);
+    if (!it || !it.passive) return;
+    Object.entries(it.passive).forEach(([k, v]) => {
+      if (k === 'money') state.stats.money += v;
+      else state.stats[k] = clamp(state.stats[k] + v);
+    });
+  });
+
+  // Semester boundary (every 4 turns)
+  if (state.turn % 4 === 0) {
+    const p = state.profile;
+    const net = p.allowance - p.rent;
+    state.stats.money += net;
+    addLog(`Đầu học kỳ mới! Tiền gia đình gửi: +${fmtMoney(p.allowance)}, chi phí ở (${p.housingName}): -${fmtMoney(p.rent)}.`, 'money');
+    if (state.stats.study < 28) {
+      state.flags.lowGpaWarnings++;
+      addLog(`⚠️ Cảnh báo học vụ lần ${state.flags.lowGpaWarnings}! Điểm học lực đang khá thấp, cần ôn bài ngay!`, 'bad');
+    }
+    if (state.flags.lowGpaWarnings >= 3) {
+      finishGame('dropout_gpa');
+      return;
+    }
+  }
+
+  // Subtle stamina/mood drift
+  state.stats.mood = clamp(state.stats.mood - 2);
+  if (checkInstantFail()) return;
+
+  saveGame();
+  renderAll();
+  triggerRandomEvent();
+}
+
+function checkInstantFail() {
+  if (state.stats.hp <= 0) {
+    finishGame('burnout');
+    return true;
+  }
+  return false;
+}
+
+function pickEvent() {
+  // Prioritize unused events matching turn constraints
+  const eligible = EVENTS.filter(e => (!e.minTurn || state.turn >= e.minTurn) && !state.usedEvents.includes(e.id));
+  const pool = eligible.length ? eligible : EVENTS.filter(e => !e.minTurn || state.turn >= e.minTurn);
+  // Slight boost to drama & love events for fun pacing
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (!state.usedEvents.includes(pick.id)) state.usedEvents.push(pick.id);
+  return pick;
+}
+
+function getDynamicNpcForEvent(ev) {
+  if (ev.npc) return getNpc(state, ev.npc);
+  if (ev.dynamicNpc === 'loverOrCrush' && state.loverId) return getNpc(state, state.loverId);
+  const candidates = state.npcs.filter(n => n.romanceable && !n.isRival);
+  candidates.sort((a, b) => b.aff - a.aff);
+  return candidates[0] || state.npcs[0];
+}
+
+function triggerRandomEvent() {
+  const ev = pickEvent();
+  const targetNpc = ev.dynamicNpc ? getDynamicNpcForEvent(ev) : (ev.npc ? getNpc(state, ev.npc) : null);
+  const sfxType = ev.tag === 'love' ? 'love' : (ev.tag === 'drama' ? 'drama' : 'click');
+  playSfx(sfxType);
+
+  let bodyHtml = ev.body;
+  if (targetNpc && ev.dynamicNpc) {
+    bodyHtml = `<div style="display:flex; align-items:center; gap:9px; background:var(--paper-soft); padding:9px 11px; border-radius:11px; margin-bottom:10px; border:1px solid var(--border);">
+      <span style="font-size:1.6rem;">${targetNpc.emoji}</span>
+      <div><strong>${targetNpc.name}</strong> <span class="small-note">(${targetNpc.role})</span></div>
+    </div>` + ev.body;
+  }
+
+  openModal({
+    tag: ev.tag,
+    tagLabel: ev.tagLabel,
+    title: ev.title,
+    body: bodyHtml,
+    choices: ev.choices.map(ch => {
+      let locked = false;
+      let reqText = '';
+      if (ch.req) {
+        if (ch.req.stat && state.stats[ch.req.stat] < ch.req.val) locked = true;
+        if (ch.req.npc) {
+          const rn = getNpc(state, ch.req.npc);
+          if (!rn || rn.aff < ch.req.val) locked = true;
+        }
+        reqText = locked ? `🔒 ${ch.hint}` : `✅ ${ch.hint}`;
+      }
+      return {
+        text: ch.text,
+        req: ch.req ? reqText : '',
+        hint: !ch.req ? (ch.hint || '') : '',
+        disabled: locked,
+        run: () => {
+          const resultText = ch.resolve(state, targetNpc);
+          // Clamp all stats
+          ['hp', 'mood', 'study', 'charm', 'grit', 'reputation'].forEach(k => state.stats[k] = clamp(state.stats[k]));
+          if (state.stats.money < 0) state.stats.money = 0;
+          addLog(resultText, ev.tag === 'love' ? 'love' : (ev.tag === 'drama' ? 'drama' : 'good'));
+          openModal({
+            tag: ev.tag,
+            tagLabel: 'Kết quả',
+            title: ev.title,
+            body: resultText,
+            choices: [{
+              text: 'Tiếp tục hành trình →',
+              run: () => {
+                closeModal();
+                if (!checkInstantFail()) {
+                  saveGame();
+                  renderAll();
+                }
+              }
+            }]
+          });
+        }
+      };
+    })
+  });
+}
+
+// ================= MODAL =================
+function openModal({ tag = 'life', tagLabel = 'Thông báo', title, body, choices = [] }) {
+  const box = document.getElementById('modal-box');
+  box.innerHTML = `
+    <span class="modal-tag ${tag}">${tagLabel}</span>
+    <h3 class="modal-title">${title}</h3>
+    <div class="modal-body">${body}</div>
+    <div class="choice-list" id="modal-choices"></div>
+  `;
+  const list = document.getElementById('modal-choices');
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.disabled = !!c.disabled;
+    btn.innerHTML = `
+      <span class="choice-main">${c.text}</span>
+      ${c.req ? `<span class="choice-req">${c.req}</span>` : ''}
+      ${c.hint ? `<span class="choice-hint">${c.hint}</span>` : ''}
+    `;
+    btn.onclick = () => { playSfx('click'); c.run(); };
+    list.appendChild(btn);
+  });
+  document.getElementById('modal-backdrop').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('modal-backdrop').classList.add('hidden');
+}
+
+function openMenuModal() {
+  openModal({
+    tag: 'life', tagLabel: 'Tiện ích',
+    title: 'Cài đặt & Quản lý bản lưu',
+    body: `Bạn có thể tải nhật ký thanh xuân về máy hoặc bắt đầu một kiếp sinh viên mới bất cứ lúc nào.`,
+    choices: [
+      { text: '⬇️ Tải Nhật ký cuộc đời (.txt)', run: () => { downloadJournal(); closeModal(); } },
+      { text: '💾 Lưu ngay & Quay về màn hình chính', run: () => { saveGame(); closeModal(); initApp(); showScreen('screen-title'); } },
+      { text: '🔄 Chơi lại từ đầu (tạo nhân vật mới)', run: () => { closeModal(); showCreator(); } },
+      { text: 'Đóng lại', run: () => closeModal() }
+    ]
+  });
+}
+
+function toggleSound() {
+  state.settings.sound = !state.settings.sound;
+  document.getElementById('btn-sound').textContent = state.settings.sound ? '🔊' : '🔇';
+  saveGame();
+}
+
+// ================= ENDINGS SYSTEM (12 Distinct Endings!) =================
+const ENDING_DEFS = [
+  { id: 'burnout', icon: '🏥', title: 'Kiệt Sức Tạm Bảo Lưu', desc: 'Bạn đã cố gắng quá sức mà quên chăm sóc bản thân. Nghỉ ngơi một năm để hồi phục rồi trở lại mạnh mẽ hơn nhé!' },
+  { id: 'dropout_gpa', icon: '📉', title: 'Cảnh Báo Học Vụ', desc: 'Bạn lỡ hẹn lễ tốt nghiệp năm nay vì nợ môn quá nhiều. Hãy xem đây là bài học để chọn lại hướng đi phù hợp hơn.' },
+  { id: 'valedictorian', icon: '🏆', title: 'Thủ Khoa Rạng Danh', desc: 'Đứng trên bục nhận bằng xuất sắc giữa tiếng vỗ tay vang dội — cả gia đình và thầy cô đều tự hào vì bạn!' },
+  { id: 'clapback_queen', icon: '⚔️', title: 'Chiến Thần Phản Dame', desc: 'Không một kẻ xấu tính nào dám bắt nạt bạn hay người bạn thương. Bản lĩnh thép giúp bạn đi đâu cũng được nể trọng!' },
+  { id: 'startup_boss', icon: '💼', title: 'Chủ Nhân Ví Dày & Tự Lập', desc: 'Vừa ra trường bạn đã tự lo hoàn toàn, tích cóp được khoản vốn ấn tượng và nhận hàng loạt lời mời làm việc xịn!' },
+  { id: 'campus_romance', icon: '💖', title: 'Cặp Đôi Thanh Xuân Viên Mãn', desc: 'Chiếc ô dưới mưa năm nào nay trở thành tấm ảnh tốt nghiệp chụp chung. Bạn có cả bằng đại học lẫn một tình yêu đẹp!' },
+  { id: 'social_icon', icon: '👑', title: 'Ngôi Sao Giảng Đường', desc: 'Đi đến góc nào của trường cũng có người vẫy tay chào bạn. Mối quan hệ rộng mở là siêu năng lực lớn nhất của bạn!' },
+  { id: 'artist_soul', icon: '🎨', title: 'Tâm Hồn Tự Do', desc: 'Bạn sống hết mình vì đam mê và niềm vui, không để áp lực so sánh đánh mất màu sắc riêng.' },
+  { id: 'hero_friend', icon: '🤝', title: 'Người Hùng Thầm Lặng', desc: 'Không cần hào quang ồn ào, bạn luôn là chỗ dựa vững chắc cho bạn thân và mọi người xung quanh.' },
+  { id: 'intern_pro', icon: '🚀', title: 'Con Nhà Người Ta Chính Hiệu', desc: 'Chưa nhận bằng đã có offer xịn từ công ty thực tập. Mọi nỗ lực cày đêm đều được đền đáp xứng đáng!' },
+  { id: 'bittersweet', icon: '🍂', title: 'Thanh Xuân Đẹp & Hoài Niệm', desc: 'Bạn tốt nghiệp vững vàng, tuy đôi lúc nhớ về những rung động còn dang dở nhưng vẫn mỉm cười bước tiếp.' },
+  { id: 'chill_grad', icon: '🧘', title: 'Hệ "Chill" Ra Trường Đúng Hạn', desc: 'Không áp lực chạy đua, bạn đi qua tuổi trẻ nhẹ nhàng, khỏe mạnh, đủ đầy bạn bè và bình yên trong tim.' }
+];
+
+function computeEnding(reason) {
+  const s = state.stats;
+  const gpa = parseFloat(calcGpa4(s.study));
+  const bestie = getNpc(state, state.bestieId);
+  const lover = state.loverId ? getNpc(state, state.loverId) : null;
+
+  if (reason === 'burnout') return ENDING_DEFS.find(e => e.id === 'burnout');
+  if (reason === 'dropout_gpa') return ENDING_DEFS.find(e => e.id === 'dropout_gpa');
+  if (gpa >= 3.7 && s.study >= 84) return ENDING_DEFS.find(e => e.id === 'valedictorian');
+  if (state.flags.clapbacks >= 3 && s.grit >= 65) return ENDING_DEFS.find(e => e.id === 'clapback_queen');
+  if (s.money >= 4000 || (s.money >= 2800 && state.flags.partTimeCount >= 5)) return ENDING_DEFS.find(e => e.id === 'startup_boss');
+  if (lover && lover.aff >= 75) return ENDING_DEFS.find(e => e.id === 'campus_romance');
+  if (state.flags.intern && gpa >= 3.2) return ENDING_DEFS.find(e => e.id === 'intern_pro');
+  if (s.charm >= 75 && state.npcs.filter(n => n.aff >= 50).length >= 3) return ENDING_DEFS.find(e => e.id === 'social_icon');
+  if (state.profile.schoolId === 'mt' || (state.profile.schoolId === 'nv' && s.mood >= 75)) return ENDING_DEFS.find(e => e.id === 'artist_soul');
+  if (s.reputation >= 75 && bestie && bestie.aff >= 75) return ENDING_DEFS.find(e => e.id === 'hero_friend');
+  if (!lover && state.flags.dated) return ENDING_DEFS.find(e => e.id === 'bittersweet');
+  return ENDING_DEFS.find(e => e.id === 'chill_grad');
+}
+
+function finishGame(reason) {
+  state.finished = true;
+  const end = computeEnding(reason);
+  saveUnlockedEnding(end);
+  localStorage.removeItem(STORAGE_SAVE);
+  playSfx(reason === 'graduated' ? 'love' : 'bad');
+
+  const p = state.profile;
+  const s = state.stats;
+  const lover = state.loverId ? getNpc(state, state.loverId) : null;
+  const bestie = getNpc(state, state.bestieId);
+  const unlocked = getUnlockedEndings();
+
+  document.getElementById('ending-card').innerHTML = `
+    <span class="chip amber">🎓 TỔNG KẾT HÀNH TRÌNH • ${p.schoolName}</span>
+    <div class="ending-icon">${end.icon}</div>
+    <h1 class="ending-title">${end.title}</h1>
+    <p style="color:var(--ink-muted); max-width:540px; margin:0 auto 14px;">${end.desc}</p>
+
+    <div class="ending-summary-grid">
+      <div class="summary-box"><div class="summary-label">Sinh viên</div><div class="summary-val">${p.emoji} ${p.name}</div></div>
+      <div class="summary-box"><div class="summary-label">Ngành / Gia cảnh</div><div class="summary-val">${p.major}</div></div>
+      <div class="summary-box"><div class="summary-label">GPA Tốt nghiệp</div><div class="summary-val" style="color:var(--sage);">${calcGpa4(s.study)} / 4.0</div></div>
+      <div class="summary-box"><div class="summary-label">Tiền tích lũy</div><div class="summary-val" style="color:var(--amber);">${fmtMoney(s.money)}</div></div>
+      <div class="summary-box"><div class="summary-label">Bạn thân nhất</div><div class="summary-val">${bestie ? bestie.emoji + ' ' + bestie.name : '—'}</div></div>
+      <div class="summary-box"><div class="summary-label">Tình yêu học trò</div><div class="summary-val" style="color:var(--rose);">${lover ? lover.emoji + ' ' + lover.name : 'Tự do tỏa sáng'}</div></div>
+      <div class="summary-box"><div class="summary-label">Thắng đối đáp</div><div class="summary-val" style="color:var(--plum);">${state.flags.clapbacks} lần</div></div>
+      <div class="summary-box"><div class="summary-label">Học bổng / Giải</div><div class="summary-val">${state.flags.scholarships} HB • ${state.flags.awards} giải</div></div>
+      <div class="summary-box"><div class="summary-label">Đồ đã sắm</div><div class="summary-val">${state.gear.length} trang bị</div></div>
+    </div>
+
+    <div class="small-note" style="margin-bottom:14px;">Bộ sưu tập kết thúc đã mở: <strong>${unlocked.length}/12</strong></div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+      <button class="btn btn-primary btn-lg" onclick="showCreator()">🔁 Chơi lại kiếp mới</button>
+      <button class="btn btn-soft btn-lg" onclick="downloadJournal()">⬇️ Tải Nhật ký (.txt)</button>
+      <button class="btn btn-soft btn-lg" onclick="openEndingsGallery()">🏆 Xem 12 kết thúc</button>
+    </div>
+  `;
+  showScreen('screen-ending');
+}
+
+function openEndingsGallery() {
+  const unlocked = getUnlockedEndings();
+  const ids = new Set(unlocked.map(u => u.id));
+  const body = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">` +
+    ENDING_DEFS.map(e => {
+      const has = ids.has(e.id);
+      return `<div style="padding:9px 10px; border-radius:11px; border:1px solid var(--border); background:${has ? 'var(--sage-soft)' : 'var(--paper-soft)'};">
+        <div style="font-weight:800; font-size:0.86rem;">${has ? e.icon : '🔒'} ${has ? e.title : 'Chưa mở khóa'}</div>
+        <div class="small-note" style="margin-top:2px;">${has ? e.desc : 'Hãy thử lối chơi, trường học hoặc lựa chọn khác để khám phá.'}</div>
+      </div>`;
+    }).join('') + `</div>`;
+  openModal({
+    tag: 'study', tagLabel: `Bộ sưu tập (${unlocked.length}/12)`,
+    title: 'Tất cả Kết thúc Đời Sinh Viên',
+    body,
+    choices: [{ text: 'Đóng lại', run: () => closeModal() }]
+  });
+}
+
+function downloadJournal() {
+  if (!state) return;
+  const p = state.profile;
+  const lines = [
+    `NHẬT KÝ ĐỜI SINH VIÊN — ${p.name.toUpperCase()}`,
+    `Trường: ${p.schoolName} | Ngành: ${p.major}`,
+    `Gia cảnh: ${p.familyName} | Nơi ở: ${p.housingName} | Tính cách: ${p.traitName}`,
+    `GPA: ${calcGpa4(state.stats.study)}/4.0 | Tiền: ${fmtMoney(state.stats.money)} | Thắng đối đáp: ${state.flags.clapbacks}`,
+    `Bạn thân: ${npcName(state.bestieId)} | Người yêu: ${state.loverId ? npcName(state.loverId) : 'Độc thân'}`,
+    '--------------------------------------------------',
+    ...state.logs.slice().reverse().map(l => `[${l.time}] ${l.text}`)
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `nhat-ky-sinh-vien-${p.name.toLowerCase().replace(/\s+/g, '-')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Start!
+initApp();
+</script>
+</body>
+</html>
